@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Portal de Documentación Vehicular | Tech Mobile Pro</title>
+  
+  <link rel="icon" type="image/x-icon" href="img/Tech-v1.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body onselectstart="return false;" ondragstart="return false;">
+
+  <!-- Loader visible mientras se cargan los datos del cliente (logo + CSV) -->
+  <div id="appLoader" class="app-loader">
+    <div class="app-loader-spinner"></div>
+    <p>Cargando tu expediente...</p>
+  </div>
+
+
+  <div id="pinScreen" class="pin-screen">
+    <div class="pin-container">
+      <div id="pin-logo" class="pin-logo"></div>
+      <h2>Acceso Protegido</h2>
+      <p>Introduce tu contraseña para visualizar el expediente de documentación vehicular.</p>
+      
+      <div class="pin-input-wrapper">
+        <input type="password" id="pinInput" placeholder="Contraseña" maxlength="16" autocomplete="current-password" oninput="clearError()" onkeydown="if(event.key === 'Enter') verifyPin()">
+        <button type="button" class="btn-toggle-visibility" onclick="togglePinVisibility()" title="Mostrar/Ocultar" aria-label="Mostrar u ocultar contraseña">
+          <i id="pinVisibilityIcon" class="bi bi-eye"></i>
+        </button>
+      </div>
+
+      <div class="captcha-container">
+        <div class="g-recaptcha" data-sitekey="6Lc2wSMtAAAAADjYdexG-mMQLTXFgnYG4gEFGFGo"></div>
+      </div>
+
+      <button class="btn-unlock" onclick="verifyPin()">Ingresar</button>
+      
+      <a id="pin-wa-link" href="#" target="_blank" class="btn-pin-support">
+        <i class="bi bi-whatsapp"></i> Solicitar o recuperar mi PIN
+      </a>
+      
+      <div id="pinError" class="pin-error"></div>
+    </div>
+
+    <div class="pin-commercial-footer">
+      <p>¿Quieres información sobre nuestros productos o este portal?</p>
+      <a id="commercial-wa-link" href="#" target="_blank" class="btn-commercial-cta">
+        <i class="bi bi-chat-left-text-fill"></i> Solicitar Información
+      </a>
+    </div>
+  </div>
+
+  <header class="fixed-header">
+    <div class="header-left">
+      <div id="header-logo" class="main-logo"></div>
+      <h1 id="portal-title"></h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn-header-icon" onclick="toggleNewsPanel()" title="Novedades del sistema">
+        <i class="bi bi-bell-fill"></i>
+        <span id="newsBadge" class="news-badge" style="display:none;"></span>
+      </button>
+      <button class="btn-header-icon" onclick="toggleChangePasswordPanel()" title="Cambiar mi contraseña">
+        <i class="bi bi-key-fill"></i>
+      </button>
+      <button class="btn-logout" onclick="logout()" title="Cerrar Sesión / Volver"><i class="bi bi-box-arrow-right"></i></button>
+    </div>
+  </header>
+
+  <div class="sticky-selector-bar">
+    <div class="selector-container">
+      <select id="vehicleSelector" onchange="filterVehicle()">
+        <option value="all">TODOS LOS VEHÍCULOS</option>
+      </select>
+      <i class="bi bi-chevron-down" style="position: absolute; right: 1.2rem; top: 1.1rem; pointer-events: none; color: var(--brand-color); font-size: 0.8rem;"></i>
+    </div>
+
+    <button class="btn-upload-toggle" onclick="toggleUploadPanel()">
+      <i class="bi bi-cloud-upload-fill"></i> Subir mis documentos
+    </button>
+  </div>
+
+  <!-- ===================== PANEL DE SUBIDA DE DOCUMENTOS ===================== -->
+  <div id="uploadPanel" class="upload-panel">
+    <div class="upload-card">
+      <div class="upload-card-header">
+        <h3><i class="bi bi-cloud-upload-fill"></i> Subir documento</h3>
+        <button class="btn-close-upload" onclick="toggleUploadPanel()"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <p class="upload-hint">Sube una foto o PDF de tu documento. Lo revisaremos y lo publicaremos en tu portal a la brevedad.</p>
+
+      <label class="upload-label">Vehículo / Placa</label>
+      <select id="uploadPlacaSelect" class="upload-select">
+        <option value="">Selecciona tu vehículo</option>
+      </select>
+
+      <label class="upload-label">Tipo de documento</label>
+      <select id="uploadTipoDoc" class="upload-select">
+        <option value="Tarjeta de Circulación">Tarjeta de Circulación</option>
+        <option value="Calcomanía">Calcomanía</option>
+      </select>
+
+      <label class="upload-label">Archivo (foto o PDF)</label>
+      <input type="file" id="uploadFileInput" class="upload-file-input" accept="image/*,application/pdf">
+
+      <button class="btn-upload-submit" onclick="submitUpload()">
+        <i class="bi bi-send-fill"></i> Enviar documento
+      </button>
+
+      <div id="uploadStatus" class="upload-status"></div>
+    </div>
+  </div>
+  <!-- ===================== FIN PANEL DE SUBIDA ===================== -->
+
+  <!-- ===================== PANEL DE NOVEDADES DEL SISTEMA ===================== -->
+  <div id="newsPanel" class="upload-panel">
+    <div class="upload-card">
+      <div class="upload-card-header">
+        <h3><i class="bi bi-bell-fill"></i> Novedades del sistema</h3>
+        <button class="btn-close-upload" onclick="toggleNewsPanel()"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <p class="upload-hint">Aquí publicamos las últimas mejoras y actualizaciones de tu portal.</p>
+      <div id="newsList" class="news-list"></div>
+    </div>
+  </div>
+  <!-- ===================== FIN PANEL DE NOVEDADES ===================== -->
+
+  <!-- ===================== PANEL DE CAMBIO DE CONTRASEÑA ===================== -->
+  <div id="changePasswordPanel" class="upload-panel">
+    <div class="upload-card">
+      <div class="upload-card-header">
+        <h3><i class="bi bi-key-fill"></i> Cambiar mi contraseña</h3>
+        <button class="btn-close-upload" onclick="toggleChangePasswordPanel()"><i class="bi bi-x-lg"></i></button>
+      </div>
+
+      <p class="upload-hint">Tu contraseña debe tener entre 4 y 16 caracteres. Puedes usar letras, números y símbolos.</p>
+
+      <label class="upload-label">Contraseña actual</label>
+      <input type="password" id="currentPasswordInput" class="upload-select" maxlength="16" autocomplete="current-password" placeholder="Contraseña actual">
+
+      <label class="upload-label">Nueva contraseña</label>
+      <input type="password" id="newPasswordInput" class="upload-select" maxlength="16" autocomplete="new-password" placeholder="Nueva contraseña (4-16 caracteres)">
+
+      <label class="upload-label">Confirmar nueva contraseña</label>
+      <input type="password" id="confirmPasswordInput" class="upload-select" maxlength="16" autocomplete="new-password" placeholder="Repite la nueva contraseña">
+
+      <button class="btn-upload-submit" onclick="submitPasswordChange()">
+        <i class="bi bi-check-circle-fill"></i> Actualizar contraseña
+      </button>
+
+      <div id="changePasswordStatus" class="upload-status"></div>
+    </div>
+  </div>
+  <!-- ===================== FIN PANEL DE CAMBIO DE CONTRASEÑA ===================== -->
+
+  <main class="main-wrapper">
+    <div id="content-area"></div>
+
+    <div class="legal-badge-container">
+      <div class="legal-badge">
+        <div class="legal-row security">
+          <i class="bi bi-shield-lock-fill"></i>
+          <div class="legal-text">
+            <strong>Infraestructura Segura</strong><br>
+            Esta información es resguardada en una nube segura que previene accesos no autorizados.
+          </div>
+        </div>
+        <div class="legal-row warning">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <div class="legal-text">
+            <strong>Aviso Legal</strong><br>
+            El uso de estos documentos es responsabilidad exclusiva del cliente.
+          </div>
+        </div>
+        <div class="legal-row info">
+          <i class="bi bi-info-circle-fill"></i>
+          <div class="legal-text">
+            <strong>Términos de Servicio</strong><br>
+            La empresa no se responsabiliza por el uso indebido de la información proporcionada.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="v-modal" class="modal" onclick="closeModal()">
+    <span class="close-v" onclick="closeModal()"><i class="bi bi-x-lg"></i></span>
+    <img id="v-modal-img" src="" onclick="event.stopPropagation()">
+    <div class="modal-controls">
+        <button class="rotate-btn" onclick="rotateImg(event)"><i class="bi bi-arrow-clockwise"></i> Voltear Imagen</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand-side">
+      <span id="footer-version-label" style="font-size: 0.65rem; color: var(--text-muted); font-weight: 600;"></span>
+      <strong id="footer-brand" style="color: var(--brand-color); font-size: 0.75rem;"></strong>
+    </div>
+    <a id="wa-link" href="#" target="_blank" class="wa-link"><i class="bi bi-whatsapp"></i> Soporte</a>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
