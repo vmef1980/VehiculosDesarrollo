@@ -2,7 +2,8 @@
 <html lang="es-GT">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
   <title>Portal de Documentación Vehicular | Tech Mobile Pro</title>
   
   <link rel="icon" type="image/x-icon" href="img/Tech-v1.ico">
@@ -10,12 +11,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
   
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=8.0.1">
 
-  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <!-- reCAPTCHA ya no se carga aquí: app.js lo descarga solo si hay que mostrar el login -->
 </head>
 <body onselectstart="return false;" ondragstart="return false;">
 
@@ -40,8 +43,8 @@
       </div>
 
       <div class="captcha-container">
-        <div class="g-recaptcha" data-sitekey="6LcV7WAtAAAAACAA__AV30b0LfIDsGNrnbqchjk7"></div> <!--DESARROLLO-->
-<!--    <div class="g-recaptcha" data-sitekey="6Lc2wSMtAAAAADjYdexG-mMQLTXFgnYG4gEFGFGo"></div> --> <!--PRODUCION--> 
+<!--    <div class="g-recaptcha" data-sitekey="6Lfd7mAtAAAAADUuU9VhdkwXYmPpsEg7wWMAFXT0"></div> <!--DESARROLLO-->
+        <div class="g-recaptcha" data-sitekey="6Lc2wSMtAAAAADjYdexG-mMQLTXFgnYG4gEFGFGo"></div> <!--PRODUCION--> 
       </div>
 
       <button class="btn-unlock" onclick="verifyPin()">Ingresar</button>
@@ -67,14 +70,28 @@
       <h1 id="portal-title"></h1>
     </div>
     <div class="header-actions">
-      <button class="btn-header-icon" onclick="toggleNewsPanel()" title="Novedades del sistema">
-        <i class="bi bi-bell-fill"></i>
-        <span id="newsBadge" class="news-badge" style="display:none;"></span>
-      </button>
-      <button class="btn-header-icon" onclick="toggleChangePasswordPanel()" title="Cambiar mi contraseña">
-        <i class="bi bi-key-fill"></i>
-      </button>
-      <button class="btn-logout" onclick="logout()" title="Cerrar Sesión / Volver"><i class="bi bi-box-arrow-right"></i></button>
+      <div class="header-menu">
+        <button id="menuToggle" class="btn-header-menu" onclick="toggleHeaderMenu(event)" aria-haspopup="true" aria-expanded="false" aria-controls="headerMenu">
+          <i class="bi bi-list"></i><span>Menú</span>
+          <span id="newsBadge" class="news-badge" style="display:none;"></span>
+        </button>
+        <div id="headerMenu" class="header-menu-panel" role="menu">
+          <a href="manual.html" target="_blank" rel="noopener" role="menuitem" onclick="closeHeaderMenu()">
+            <i class="bi bi-book-fill"></i> Manual de usuario
+          </a>
+          <button type="button" role="menuitem" onclick="closeHeaderMenu(); toggleNewsPanel()">
+            <i class="bi bi-bell-fill"></i> Novedades
+            <span id="newsBadgeMenu" class="menu-new-pill" style="display:none;">Nuevo</span>
+          </button>
+          <button type="button" role="menuitem" onclick="closeHeaderMenu(); toggleChangePasswordPanel()">
+            <i class="bi bi-key-fill"></i> Cambiar contraseña
+          </button>
+          <div class="header-menu-sep"></div>
+          <button type="button" role="menuitem" class="danger" onclick="logout()">
+            <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -197,9 +214,13 @@
 
   <div id="v-modal" class="modal" onclick="closeModal()">
     <span class="close-v" onclick="closeModal()"><i class="bi bi-x-lg"></i></span>
-    <img id="v-modal-img" src="" onclick="event.stopPropagation()">
+    <p class="zoom-hint">Pellizca o doble toque para hacer zoom</p>
+    <img id="v-modal-img" src="" alt="Documento ampliado" onclick="event.stopPropagation()">
     <div class="modal-controls">
-        <button class="rotate-btn" onclick="rotateImg(event)"><i class="bi bi-arrow-clockwise"></i> Voltear Imagen</button>
+        <div class="modal-controls-row">
+          <button class="rotate-btn" onclick="rotateImg(event)"><i class="bi bi-arrow-clockwise"></i> Voltear</button>
+          <button class="rotate-btn" id="downloadImgBtn" onclick="downloadCurrentImage(event)"><i class="bi bi-download"></i> Descargar</button>
+        </div>
     </div>
   </div>
 
@@ -211,6 +232,6 @@
     <a id="wa-link" href="#" target="_blank" class="wa-link"><i class="bi bi-whatsapp"></i> Soporte</a>
   </footer>
 
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=8.0.1"></script>
 </body>
 </html>
