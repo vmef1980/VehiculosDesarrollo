@@ -587,10 +587,16 @@
     // PRÓRROGAS OFICIALES
     // En la hoja se deja la fecha que trae impresa el documento. Si esa
     // fecha coincide con "original", el portal usa "extendida" y lo indica.
+    // "documentos": a qué documentos aplica (parte del nombre, sin tildes).
+    //   Vacío o ausente = a todos.
     // Para una prórroga futura, agrega otra línea; para quitarla, bórrala.
     const EXPIRY_EXTENSIONS = [
-      { original: '2026-07-31', extendida: '2026-12-31', motivo: 'Prórroga Decreto 19-2026' }
+      { original: '2026-07-31', extendida: '2026-12-31', motivo: 'Prórroga Decreto 19-2026', documentos: ['calcomania'] }
     ];
+
+    function normalizeText(t) {
+      return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
 
     function parseExpiryDate(value) {
       const v = String(value || '').trim();
@@ -613,7 +619,10 @@
       let date = parseExpiryDate(doc.vence);
       if (!date || isNaN(date)) return null;
       let extension = null;
+      const docKey = normalizeText(doc.nombre);
       for (const ext of EXPIRY_EXTENSIONS) {
+        if (ext.documentos && ext.documentos.length &&
+            !ext.documentos.some(d => docKey.includes(normalizeText(d)))) continue;
         const orig = parseExpiryDate(ext.original);
         if (orig && orig.getTime() === date.getTime()) {
           extension = ext;
