@@ -797,10 +797,12 @@
               <div class="info-header">
                 <div class="vehicle-id-group">
                   <span class="vehicle-type-icon" title="${escapeHtml(typeInfo ? typeInfo.label : 'Vehículo')}">${vehicleIconHtml(vehicleIcon)}</span>
-                  <span class="owner-label">ID: ${escapeHtml(id)}</span>
+                  <div class="vehicle-id-texts">
+                    <span class="owner-label">ID: ${escapeHtml(id)}</span>
+                    ${typeBadgeHtml}
+                  </div>
                 </div>
                 <div class="plate-group">
-                  ${typeBadgeHtml}
                   <div class="plate-display">${escapeHtml(placa)}</div>
                 </div>
               </div>
