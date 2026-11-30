@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es-GT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Llavero NFC con tus documentos vehiculares | TECH® by RdeG</title>
+  <meta name="description" content="Réplica de tu placa impresa en 3D con chip NFC: acerca tu celular y abre tu tarjeta de circulación y calcomanía al instante. Vencimientos, verificación SAT y soporte por WhatsApp.">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta property="og:title" content="Tus documentos vehiculares en un llavero NFC | TECH®">
+  <meta property="og:description" content="Acerca tu celular al llavero y abre tu tarjeta de circulación y calcomanía al instante.">
+  <meta property="og:image" content="https://vehiculos.rompecabezas.online/img/LlaverosConPlacaNFC-00.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/x-icon" href="img/Tech-v1.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    :root { --brand:#BC6FF1; --brand-rgb:188,111,241; --bg:#0b0b0c; --card:#141416; --line:rgba(255,255,255,.08); --tx:#fff; --mut:#a1a1aa; --dim:#71717a; --wa:#25d366; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--tx); line-height:1.55; overflow-x:hidden; }
+    a { color:inherit; }
+    .wrap { max-width:1080px; margin:0 auto; padding:0 1.2rem; }
+    header { position:sticky; top:0; z-index:20; background:rgba(11,11,12,.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+    header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; gap:12px; }
+    .logo { width:104px; color:var(--brand); display:flex; }
+    .logo svg { width:100%; height:auto; }
+    .hdr-links { display:flex; gap:8px; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:999px; padding:.8rem 1.3rem; font-weight:800; font-size:.92rem; text-decoration:none; border:1px solid var(--line); background:rgba(255,255,255,.04); cursor:pointer; white-space:nowrap; transition:transform .15s, box-shadow .2s; }
+    .btn:active { transform:scale(.97); }
+    .btn.pri { background:var(--brand); border-color:var(--brand); color:#000; }
+    .btn.wa { background:var(--wa); border-color:var(--wa); color:#fff; }
+    .btn.sm { padding:.55rem .95rem; font-size:.8rem; }
+    @media (hover:hover) { .btn:hover { box-shadow:0 6px 20px rgba(var(--brand-rgb),.25); } }
+
+    .hero { padding:3.2rem 0 2.5rem; }
+    .hero .wrap { display:grid; grid-template-columns:1.1fr .9fr; gap:2.5rem; align-items:center; }
+    .eyebrow { display:inline-flex; gap:6px; align-items:center; font-size:.75rem; font-weight:800; color:var(--brand); background:rgba(var(--brand-rgb),.1); border:1px solid rgba(var(--brand-rgb),.25); padding:.3rem .8rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.9rem,4.6vw,3rem); line-height:1.12; letter-spacing:-.02em; font-weight:800; }
+    h1 span { color:var(--brand); }
+    .lead { color:var(--mut); font-size:1.05rem; margin:1rem 0 1.6rem; max-width:34rem; }
+    .cta { display:flex; gap:10px; flex-wrap:wrap; }
+    .hero-img { border-radius:22px; overflow:hidden; border:1px solid var(--line); box-shadow:0 30px 80px rgba(var(--brand-rgb),.18); background:#111; }
+    .hero-img img { width:100%; height:auto; display:block; }
+    .trust { display:flex; gap:18px; flex-wrap:wrap; margin-top:1.4rem; color:var(--dim); font-size:.8rem; font-weight:600; }
+    .trust i { color:var(--brand); }
+
+    section { padding:3rem 0; }
+    h2 { font-size:clamp(1.4rem,3vw,2rem); font-weight:800; letter-spacing:-.01em; margin-bottom:.4rem; }
+    .sub { color:var(--mut); margin-bottom:1.8rem; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.4rem; }
+    .num { width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(var(--brand-rgb),.12); color:var(--brand); font-weight:800; margin-bottom:.8rem; }
+    .card h3 { font-size:1.02rem; margin-bottom:.35rem; }
+    .card p { color:var(--mut); font-size:.9rem; }
+
+    .gallery { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .media { border-radius:18px; overflow:hidden; border:1px solid var(--line); background:#111; position:relative; }
+    .media img, .media video { width:100%; height:420px; object-fit:cover; display:block; }
+    .media figcaption { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.65); backdrop-filter:blur(6px); padding:.4rem .8rem; border-radius:999px; font-size:.8rem; font-weight:700; }
+
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .feat i { font-size:1.4rem; color:var(--brand); display:block; margin-bottom:.6rem; }
+
+    .prices { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .price { text-align:center; }
+    .price .q { font-size:2.3rem; font-weight:800; color:var(--brand); letter-spacing:-.02em; }
+    .price .q small { font-size:.9rem; color:var(--mut); font-weight:600; }
+    .price.best { border-color:rgba(var(--brand-rgb),.5); box-shadow:0 0 0 1px rgba(var(--brand-rgb),.25) inset; }
+    .tag { display:inline-block; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:#000; background:var(--brand); border-radius:999px; padding:.15rem .6rem; margin-bottom:.5rem; }
+    .notes { color:var(--mut); font-size:.88rem; margin-top:1rem; display:grid; gap:6px; }
+    .notes i { color:var(--brand); margin-right:6px; }
+
+    .access { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .access form { display:flex; gap:8px; margin-top:1rem; flex-wrap:wrap; }
+    .access input { flex:1 1 180px; background:#0f0f11; border:1.5px solid var(--line); border-radius:12px; padding:.85rem 1rem; color:#fff; font-size:1rem; font-weight:700; letter-spacing:1px; text-transform:uppercase; outline:none; }
+    .access input:focus { border-color:var(--brand); }
+    .err { color:#ff5f5f; font-size:.82rem; font-weight:600; margin-top:.5rem; display:none; }
+
+    .final { text-align:center; background:radial-gradient(ellipse at top, rgba(var(--brand-rgb),.18), transparent 60%); border-top:1px solid var(--line); }
+    footer { border-top:1px solid var(--line); padding:1.6rem 0 calc(1.6rem + env(safe-area-inset-bottom)); color:var(--dim); font-size:.8rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    footer a { color:var(--mut); text-decoration:none; margin-left:14px; }
+
+    @media (max-width:860px) {
+      .hero .wrap { grid-template-columns:1fr; }
+      .hero-img { max-width:440px; }
+      .steps, .features, .prices, .access { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:1fr; }
+      .media img, .media video { height:auto; max-height:520px; }
+      .hdr-links .hide-sm { display:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="TECH® inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 90" fill="none">
+      <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 20 L34 20 L14 38" /><circle cx="60" cy="20" r="11" fill="none" />
+        <path d="M48 45 L14 45" /><circle cx="60" cy="45" r="11" fill="none" />
+        <path d="M50 70 L34 70 L14 52" /><circle cx="60" cy="70" r="11" fill="none" />
+      </g>
+      <text x="96" y="62" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="800" font-size="48" letter-spacing="1" fill="currentColor">TECH</text>
+    </svg></a>
+    <nav class="hdr-links">
+      <a class="btn sm hide-sm" href="manual.html"><i class="bi bi-book"></i> Manual</a>
+      <a class="btn sm" href="#acceso"><i class="bi bi-person-badge"></i> Ya soy cliente</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><i class="bi bi-wifi"></i> Llavero con chip NFC</span>
+        <h1>Tus documentos vehiculares, <span>en tu llavero.</span></h1>
+        <p class="lead">Una réplica de tu placa impresa en 3D con chip NFC. Acerca tu celular y se abre al instante tu tarjeta de circulación y calcomanía, listas para mostrar o descargar.</p>
+        <div class="cta">
+          <a class="btn wa" id="waMain" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Quiero mi llavero</a>
+          <a class="btn" href="#como-funciona"><i class="bi bi-play-circle"></i> Cómo funciona</a>
+        </div>
+        <div class="trust">
+          <span><i class="bi bi-shield-lock-fill"></i> Acceso con contraseña</span>
+          <span><i class="bi bi-calendar-check-fill"></i> Aviso de vencimientos</span>
+          <span><i class="bi bi-patch-check-fill"></i> Verificación SAT</span>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="img/LlaverosConPlacaNFC-00.webp" width="720" height="1069" alt="Llavero con placa de Guatemala leído por un celular" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <h2>Así de fácil</h2>
+      <p class="sub">No necesitas instalar ninguna aplicación.</p>
+      <div class="steps">
+        <div class="card"><div class="num">1</div><h3>Activa el NFC</h3><p>La mayoría de celulares Android y iPhone recientes ya lo traen. En Android, actívalo desde los ajustes rápidos.</p></div>
+        <div class="card"><div class="num">2</div><h3>Acerca tu celular</h3><p>Pon la parte trasera del celular sobre el llavero, en el centro de la placa, por 1 o 2 segundos.</p></div>
+        <div class="card"><div class="num">3</div><h3>Listo: tu portal se abre</h3><p>Ingresa tu contraseña y ahí están tus documentos, con su fecha de vencimiento y enlace de verificación SAT.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Hecho para ti</h2>
+      <p class="sub">Cada llavero se imprime en 3D con tu número de placa.</p>
+      <div class="gallery">
+        <figure class="media">
+          <img src="img/LlaverosConPlacaNFC-02.webp" loading="lazy" decoding="async" alt="Llavero con placa de Guatemala impreso en 3D">
+          <figcaption><i class="bi bi-printer-fill"></i> Impreso en 3D con chip NFC</figcaption>
+        </figure>
+        <figure class="media">
+          <video autoplay loop muted playsinline preload="metadata" poster="img/LlaverosConPlacaNFC-01-poster.webp" aria-label="Demostración del llavero en acción">
+            <source src="img/LlaverosConPlacaNFC-01.webm" type="video/webm">
+            <source src="img/LlaverosConPlacaNFC-01.mp4" type="video/mp4">
+          </video>
+          <figcaption><i class="bi bi-phone-fill"></i> En acción</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Todo lo que incluye tu portal</h2>
+      <p class="sub">Tu información, siempre a mano y protegida.</p>
+      <div class="features">
+        <div class="card feat"><i class="bi bi-images"></i><h3>Tus documentos al instante</h3><p>Tarjeta de circulación y calcomanía con zoom, descarga de imagen y PDF.</p></div>
+        <div class="card feat"><i class="bi bi-calendar2-check"></i><h3>Te avisa los vencimientos</h3><p>Ves en verde lo vigente, en amarillo lo que está por vencer y en rojo lo vencido.</p></div>
+        <div class="card feat"><i class="bi bi-shield-check"></i><h3>Verificación oficial SAT</h3><p>Un botón te lleva a la verificación oficial de la SAT de cada documento.</p></div>
+        <div class="card feat"><i class="bi bi-lock-fill"></i><h3>Seguro</h3><p>Acceso con tu contraseña, verificación "No soy un robot" e información resguardada en la nube.</p></div>
+        <div class="card feat"><i class="bi bi-cloud-arrow-up-fill"></i><h3>Actualízalo tú mismo</h3><p>Cuando renuevas, nos envías la foto desde el portal y la publicamos.</p></div>
+        <div class="card feat"><i class="bi bi-palette-fill"></i><h3>Con tus colores</h3><p>Elige la paleta de tu portal. <a href="colores.html" style="color:var(--brand)">Ver paletas</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios">
+    <div class="wrap">
+      <h2>Precios</h2>
+      <p class="sub">Mientras más llaveros pidas, menor el precio por unidad: ideal para flotillas, vendedores o regalos a clientes.</p>
+      <!-- Mismos precios que la sección "Precios y mantenimiento" de manual.html: si cambian, actualiza ambos. -->
+      <div class="prices">
+        <div class="card price"><p>1 llavero</p><div class="q">Q99</div></div>
+        <div class="card price best"><span class="tag">Más pedido</span><p>2 a 12 llaveros</p><div class="q">Q75 <small>c/u</small></div></div>
+        <div class="card price"><p>13 o más</p><div class="q">Q65 <small>c/u</small></div></div>
+      </div>
+      <div class="notes">
+        <span><i class="bi bi-arrow-repeat"></i>Mantenimiento anual del portal: <b>Q35/año</b>. Incluye alojamiento y soporte ante fallas.</span>
+        <span><i class="bi bi-pencil-square"></i>Actualización de datos fuera del mantenimiento (agregar o cambiar un vehículo, documento o dato de contacto): <b>Q20</b> por actualización.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="acceso">
+    <div class="wrap access">
+      <div class="card">
+        <h2 style="font-size:1.3rem"><i class="bi bi-person-badge" style="color:var(--brand)"></i> ¿Ya tienes tu llavero?</h2>
+        <p style="color:var(--mut)">Acerca tu celular al llavero o escribe tu ID de cliente (aparece en tu portal, por ejemplo <b>CPV-0001</b>).</p>
+        <form id="idForm" autocomplete="off">
+          <input id="idInput" placeholder="CPV-0000" maxlength="20" aria-label="ID de cliente" inputmode="text">
+          <button class="btn pri" type="submit"><i class="bi bi-box-arrow-in-right"></i> Entrar</button>
+        </form>
+        <div class="err" id="idErr">Escribe tu ID, por ejemplo CPV-0001.</div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:1.3rem"><i class="bi bi-question-circle" style="color:var(--brand)"></i> ¿Tienes dudas?</h2>
+        <p style="color:var(--mut)">Revisa el manual paso a paso o escríbenos y te ayudamos.</p>
+        <div class="cta" style="margin-top:1rem">
+          <a class="btn" href="manual.html"><i class="bi bi-book-fill"></i> Ver manual</a>
+          <a class="btn wa" id="waHelp" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Soporte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Lleva tus documentos siempre contigo</h2>
+      <p class="sub">Pide tu llavero con tu placa hoy.</p>
+      <a class="btn wa" id="waFinal" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Pedir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>TECH® | RdeG | 2026 · Portal de Documentación Vehicular</span>
+    <span><a href="manual.html">Manual</a><a href="colores.html">Paletas</a><a href="#precios">Precios</a></span>
+  </div>
+</footer>
+
+<script>
+  // Mismo número que el portal (js/app.js > CONFIG.phone).
+  var WA_PHONE = "50241084481";
+  function wa(msg) { return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(msg); }
+  document.getElementById("waMain").href = wa("Hola TECH®, quiero información para pedir mi llavero NFC con mis documentos vehiculares.");
+  document.getElementById("waFinal").href = wa("Hola TECH®, quiero pedir mi llavero NFC con mis documentos vehiculares.");
+  document.getElementById("waHelp").href = wa("Hola TECH®, tengo una duda sobre el portal de documentos vehiculares.");
+
+  document.getElementById("idForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var id = document.getElementById("idInput").value.trim().toUpperCase().replace(/\s+/g, "");
+    if (/^[A-Z]+\d+$/.test(id)) id = id.replace(/^([A-Z]+)(\d+)$/, "$1-$2");     // CPV0001 -> CPV-0001
+    if (!/^[A-Z]{2,5}-\d{1,6}$/.test(id)) { document.getElementById("idErr").style.display = "block"; return; }
+    window.location.href = "index.html?id=" + encodeURIComponent(id);
+  });
+</script>
+</body>
+</html>

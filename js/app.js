@@ -217,7 +217,9 @@
         if (document.getElementById('commercial-wa-link')) document.getElementById('commercial-wa-link').href = commercialUrl;
 
         if (!globalIdURL) {
-          showErrorMessage("ID Requerido", "Por favor, utiliza un enlace con un ID de cliente válido.");
+          // v8: sin ID (alguien entró a la página principal) -> página de
+          // presentación de los llaveros, con manual, precios y acceso por ID.
+          window.location.replace("inicio.html");
           return;
         }
 
@@ -631,15 +633,15 @@
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const days = Math.round((date - today) / 86400000);
-      const dateText = date.toLocaleDateString('es-GT', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateText = date.toLocaleDateString('es-GT', { day: 'numeric', month: 'long', year: 'numeric' }); // 31 de julio de 2026
       if (days < 0) {
-        return { status: 'expired', days, dateText, label: `Vencido el ${dateText}` };
+        return { status: 'expired', days, dateText, label: `Venció el ${dateText}` };
       }
       if (days === 0) return { status: 'soon', days, dateText, label: 'Vence hoy' };
       if (days <= EXPIRY_WARNING_DAYS) {
         return { status: 'soon', days, dateText, label: `Vence en ${days} día${days === 1 ? '' : 's'} (${dateText})` };
       }
-      return { status: 'ok', days, dateText, label: `Vigente hasta ${dateText}` };
+      return { status: 'ok', days, dateText, label: `Vigente hasta el ${dateText}` };
     }
 
     function renderExpiryChip(info) {
