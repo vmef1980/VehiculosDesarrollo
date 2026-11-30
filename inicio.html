@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Llavero NFC con tus documentos vehiculares | TECH® by RdeG</title>
-  <meta name="description" content="Réplica de tu placa impresa en 3D con chip NFC: acerca tu celular y abre tu tarjeta de circulación y calcomanía al instante. Vencimientos, verificación SAT y soporte por WhatsApp.">
+  <meta name="description" content="Réplica de tu placa impresa en 3D con chip NFC: acerca tu celular y abre tu tarjeta de circulación y calcomanía al instante. Funciona en Android, iPhone, tablets y computadoras. Vencimientos, verificación SAT y soporte por WhatsApp.">
   <meta name="theme-color" content="#0b0b0c">
   <meta property="og:title" content="Tus documentos vehiculares en un llavero NFC | TECH®">
   <meta property="og:description" content="Acerca tu celular al llavero y abre tu tarjeta de circulación y calcomanía al instante.">
@@ -61,6 +61,10 @@
     .media figcaption { position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,.65); backdrop-filter:blur(6px); padding:.4rem .8rem; border-radius:999px; font-size:.8rem; font-weight:700; }
 
     .features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .features.four { grid-template-columns:repeat(4,1fr); }
+    .mes { display:inline-block; background:var(--brand); color:#fff; font-weight:800; padding:.05rem .55rem; border-radius:999px; font-size:.85em; white-space:nowrap; }
+    @media (max-width:980px){ .features.four { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:520px){ .features.four { grid-template-columns:1fr; } }
     .feat i { font-size:1.4rem; color:var(--brand); display:block; margin-bottom:.6rem; }
 
     .prices { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
@@ -168,6 +172,19 @@
     </div>
   </section>
 
+  <section id="compatible">
+    <div class="wrap">
+      <h2>Funciona en todos tus dispositivos</h2>
+      <p class="sub">Tu portal es una página web: se abre en cualquier navegador, sin instalar nada.</p>
+      <div class="features four">
+        <div class="card feat"><i class="bi bi-android2"></i><h3>Celulares Android</h3><p>Acerca el celular al llavero con el NFC encendido y tu portal se abre solo.</p></div>
+        <div class="card feat"><i class="bi bi-apple"></i><h3>iPhone</h3><p>Desbloquea tu iPhone y acerca la parte de arriba del teléfono al llavero. No necesitas activar nada.</p></div>
+        <div class="card feat"><i class="bi bi-tablet"></i><h3>Tablets y iPad</h3><p>Abre tu portal con el enlace que te enviamos por WhatsApp o escribiendo tu ID de cliente.</p></div>
+        <div class="card feat"><i class="bi bi-laptop"></i><h3>Computadoras</h3><p>Desde Windows o Mac, en Chrome, Edge o Safari: ideal para ver tus documentos en grande o imprimirlos.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <h2>Todo lo que incluye tu portal</h2>
@@ -177,7 +194,7 @@
         <div class="card feat"><i class="bi bi-calendar2-check"></i><h3>Te avisa los vencimientos</h3><p>Ves en verde lo vigente, en amarillo lo que está por vencer y en rojo lo vencido.</p></div>
         <div class="card feat"><i class="bi bi-shield-check"></i><h3>Verificación oficial SAT</h3><p>Un botón te lleva a la verificación oficial de la SAT de cada documento.</p></div>
         <div class="card feat"><i class="bi bi-lock-fill"></i><h3>Seguro</h3><p>Acceso con tu contraseña, verificación "No soy un robot" e información resguardada en la nube.</p></div>
-        <div class="card feat"><i class="bi bi-cloud-arrow-up-fill"></i><h3>Actualízalo tú mismo</h3><p>Cuando renuevas, nos envías la foto desde el portal y la publicamos.</p></div>
+        <div class="card feat"><i class="bi bi-cloud-arrow-up-fill"></i><h3>Renovación incluida</h3><p>Cuando renuevas tu tarjeta o calcomanía, nos envías la foto desde el portal y la publicamos, sin costo extra.</p></div>
         <div class="card feat"><i class="bi bi-palette-fill"></i><h3>Con tus colores</h3><p>Elige la paleta de tu portal. <a href="colores.html" style="color:var(--brand)">Ver paletas</a></p></div>
       </div>
     </div>
@@ -194,8 +211,9 @@
         <div class="card price"><p>13 o más</p><div class="q">Q65 <small>c/u</small></div></div>
       </div>
       <div class="notes">
-        <span><i class="bi bi-arrow-repeat"></i>Mantenimiento anual del portal: <b>Q35/año</b>. Incluye alojamiento y soporte ante fallas.</span>
-        <span><i class="bi bi-pencil-square"></i>Actualización de datos fuera del mantenimiento (agregar o cambiar un vehículo, documento o dato de contacto): <b>Q20</b> por actualización.</span>
+        <span><i class="bi bi-gift-fill"></i><b>El primer año de tu portal es gratis</b> con la compra de tu llavero.</span>
+        <span><i class="bi bi-arrow-repeat"></i>Desde el segundo año: <b>Q50/año</b> por el primer vehículo <span class="mes">¡unos Q4 al mes!</span> y <b>Q30/año</b> por cada vehículo adicional (Q2.50 al mes). Incluye el portal en línea, soporte y la <b>renovación anual de tu tarjeta de circulación y calcomanía</b>.</span>
+        <span><i class="bi bi-pencil-square"></i>Otros cambios (agregar un vehículo, cambiar de placa o propietario, o tus datos de contacto): <b>Q20</b> cada uno.</span>
       </div>
     </div>
   </section>
