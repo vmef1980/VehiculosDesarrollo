@@ -584,6 +584,14 @@
     // ==========================================
     const EXPIRY_WARNING_DAYS = 30;   // a partir de cuántos días se avisa "por vencer"
 
+    // PRÓRROGAS OFICIALES
+    // En la hoja se deja la fecha que trae impresa el documento. Si esa
+    // fecha coincide con "original", el portal usa "extendida" y lo indica.
+    // Para una prórroga futura, agrega otra línea; para quitarla, bórrala.
+    const EXPIRY_EXTENSIONS = [
+      { original: '2026-07-31', extendida: '2026-12-31', motivo: 'Prórroga Decreto 19-2026' }
+    ];
+
     function parseExpiryDate(value) {
       const v = String(value || '').trim();
       if (!v) return null;
@@ -602,8 +610,27 @@
 
     // Devuelve { status: 'expired' | 'soon' | 'ok', days, label, dateText } o null.
     function getExpiryInfo(doc) {
-      const date = parseExpiryDate(doc.vence);
+      let date = parseExpiryDate(doc.vence);
       if (!date || isNaN(date)) return null;
+      let extension = null;
+      for (const ext of EXPIRY_EXTENSIONS) {
+        const orig = parseExpiryDate(ext.original);
+        if (orig && orig.getTime() === date.getTime()) {
+          extension = ext;
+          date = parseExpiryDate(ext.extendida);
+          break;
+        }
+      }
+      const info = buildExpiryInfo(date);
+      if (extension) {
+        info.extended = true;
+        info.motivo = extension.motivo;
+        info.label += ` · ${extension.motivo}`;
+      }
+      return info;
+    }
+
+    function buildExpiryInfo(date) {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const days = Math.round((date - today) / 86400000);
