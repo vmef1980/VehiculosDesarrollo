@@ -528,6 +528,39 @@ function elegirPaleta(nombre, color, fondo) {
   const url = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
 }
+
+// v8: las paletas se administran desde el panel (pestaña "Paletas" de la
+// hoja). Si no se pueden cargar, se quedan las que están escritas en esta página.
+const PALETAS_URL = "https://script.google.com/macros/s/AKfycbzdz3mQEkLmwDK5r21_mfZlQT9eGeV-ZEv9FIo6hEmITNceK8myilpjdG5PQ8_kbfOajQ/exec";
+(async function cargarPaletas() {
+  const gallery = document.querySelector('.gallery');
+  const template = gallery && gallery.querySelector('.palette-card');
+  if (!template) return;
+  try {
+    const ctrl = new AbortController();
+    setTimeout(() => ctrl.abort(), 10000);
+    const resp = await fetch(PALETAS_URL, { method: 'POST', body: JSON.stringify({ action: 'paletas' }), signal: ctrl.signal });
+    const data = await resp.json();
+    const list = (data && data.success && Array.isArray(data.paletas)) ? data.paletas : [];
+    const ok = list.filter(p => p && p.nombre && /^#[0-9a-f]{6}$/i.test(p.color) && /^#[0-9a-f]{6}$/i.test(p.fondo));
+    if (!ok.length) return;
+    const cards = ok.map(p => {
+      const card = template.cloneNode(true);
+      card.querySelector('.mini-pin-screen').style.background = p.fondo;
+      card.querySelector('.mini-logo').style.color = p.color;
+      card.querySelector('.mini-btn').style.background = p.color;
+      card.querySelector('.dot').style.background = p.color;
+      card.querySelector('.swatch-row strong').textContent = p.nombre;
+      const btn = card.querySelector('.choose-btn');
+      btn.removeAttribute('onclick');
+      btn.addEventListener('click', () => elegirPaleta(p.nombre, p.color, p.fondo));
+      return card;
+    });
+    gallery.replaceChildren(...cards);
+  } catch (e) {
+    console.warn('No se pudieron cargar las paletas; se muestran las de respaldo.', e);
+  }
+})();
 </script>
 
 </body>

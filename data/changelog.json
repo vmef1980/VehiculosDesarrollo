@@ -1,0 +1,74 @@
+[
+  {
+    "version": "v8.0.0",
+    "fecha": "2026-11-29",
+    "titulo": "Miniaturas, vencimientos y portal más rápido",
+    "descripcion": "Cada documento muestra su miniatura y la fecha de vencimiento (vigente, por vencer o vencido), con aviso cuando algo requiere atención. Ícono según el tipo de vehículo, botones con texto (Ver, Descargar PDF, Verificar en SAT), menú en el encabezado, documentos en Google Drive, subida de documentos con revisión, botón \"Verificar en SAT\" con el enlace oficial del QR y carga mucho más rápida, también en celular y tablet."
+  },
+  {
+    "version": "v7.0.1",
+    "fecha": "2026-08-03",
+    "titulo": "Publicación de manual de uso del portal",
+    "descripcion": "Acceso al manual desde la página principal y manual más interactivo. Inclusión de precios de llaveros y mantenimiento. BETA: estatus de documentos."
+  },
+  {
+    "version": "v7.0.0",
+    "fecha": "2026-07-24",
+    "titulo": "Portal más seguro y con nuevas funciones",
+    "descripcion": "Login validado en el servidor, contraseña segura, zoom y descarga de imágenes, y este historial de novedades."
+  },
+  {
+    "version": "v6.2.0",
+    "fecha": "2026-07-23",
+    "titulo": "Historial de novedades dinámico",
+    "descripcion": "El panel de Novedades y la versión del pie de página se actualizan sin necesidad de tocar el diseño del portal."
+  },
+  {
+    "version": "v6.1.0",
+    "fecha": "2026-07-23",
+    "titulo": "Zoom y descarga de imágenes",
+    "descripcion": "Las imágenes de documentos se pueden ampliar con pellizco, rueda del mouse o doble toque, y descargar directamente desde el visor."
+  },
+  {
+    "version": "v6.0.0",
+    "fecha": "2026-07-23",
+    "titulo": "Backend seguro y control de acceso",
+    "descripcion": "Rediseño de seguridad: el login se valida en el servidor, así que ya no se descarga la información de todos los clientes. Se agregó bloqueo temporal tras varios intentos fallidos de contraseña."
+  },
+  {
+    "version": "v5.1.0",
+    "fecha": "2026-06-29",
+    "titulo": "Contraseña más larga y panel de novedades",
+    "descripcion": "El PIN numérico se reemplazó por una contraseña más segura de hasta 16 caracteres (letras, números y símbolos), se agregó la opción para que el cliente cambie su propia contraseña y el panel de Novedades del sistema."
+  },
+  {
+    "version": "v5.0.0",
+    "fecha": "2026-06-29",
+    "titulo": "Pantalla de carga y subida de documentos",
+    "descripcion": "Se agregó una pantalla de carga mientras se obtienen los datos y el logo pasó a cargarse como SVG. Los clientes ya pueden subir sus propios documentos desde el portal."
+  },
+  {
+    "version": "v4.0.0",
+    "fecha": "2026-06-17",
+    "titulo": "Acceso protegido con PIN y reCAPTCHA",
+    "descripcion": "Se agregó pantalla de acceso con PIN numérico y verificación \"No soy un robot\". El código se separó en archivos independientes para facilitar el mantenimiento. También se agregó el botón de rotar imagen."
+  },
+  {
+    "version": "v3.0.0",
+    "fecha": "2026-06-14",
+    "titulo": "Datos dinámicos desde Google Sheets",
+    "descripcion": "Cambio de arquitectura: el portal ya no requiere editar código por cada cliente; lee la información desde la base de datos y agrupa los vehículos por propietario automáticamente."
+  },
+  {
+    "version": "v2.0.0",
+    "fecha": "2026-03-24",
+    "titulo": "Personalización por cliente y protección básica",
+    "descripcion": "Se agregó la posibilidad de cambiar colores por cliente y una primera capa de protección."
+  },
+  {
+    "version": "v1.0.0",
+    "fecha": "2026-03-22",
+    "titulo": "Versión inicial del portal",
+    "descripcion": "Demo funcional con un solo vehículo y datos escritos directamente en el código (sin base de datos). Modal de imagen básico y marca morada."
+  }
+]

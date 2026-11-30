@@ -7,27 +7,17 @@
       phone: "50241084481",
       waMsg: "Hola TECH®, solicito soporte para el ID: ",
       waCommercialMsg: "Hola TECH®, deseo información de sus productos. Vengo de la aplicación de Gestión Documental Vehicular.",
-      // TODO: reemplaza este valor por el link "Publicar en la web" de la
-      // pestaña "Changelog" de tu Google Sheet (Archivo > Compartir >
-      // Publicar en la web > elige la pestaña "Changelog", NO el documento
-      // completo > formato CSV > Publicar). Es información pública sin
-      // datos de clientes, así que no pasa por el backend seguro.
-      // Columnas esperadas en esa pestaña: version | fecha | titulo | descripcion
-      changelogCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSZah1DN6oRs_TNYw_dScsbpDmG9PL_hxVaVWZfzejdGTNzkaIw8BhJSBVp6ygnejLr1lRUFUGfMRSu/pub?gid=97791990&single=true&output=csv"
-      // NOTA: el antiguo "csvUrl" general (CSV de toda la hoja de clientes)
-      // se eliminó a propósito. Ese CSV exponía en el navegador el PIN y
-      // los documentos de TODOS los clientes, no solo del que abría el
-      // portal. Ahora esos datos solo salen del servidor (Apps Script)
-      // después de un login válido. El changelogCsvUrl de arriba es un
-      // caso distinto: son solo notas de versión, sin datos sensibles.
+      // v8: el historial de novedades vive en data/changelog.json (dentro del
+      // sitio). Para publicar una novedad: agrega un elemento AL INICIO de ese
+      // archivo y publica con publicar.bat. Ya no se publica ninguna pestaña
+      // de la hoja de cálculo.
+      changelogUrl: "data/changelog.json"
     };
 
     // ==========================================
     // NOVEDADES DEL SISTEMA / CHANGELOG
-    // Ya NO se edita aquí. Se carga en runtime desde la pestaña
-    // "Changelog" del Google Sheet (ver fetchChangelog()). Este arreglo
-    // es solo un respaldo para que el panel nunca se vea vacío si todavía
-    // no configuraste changelogCsvUrl o si la carga falla.
+    // Ya NO se edita aquí: se carga desde data/changelog.json (ver
+    // fetchChangelog()). Este arreglo es solo un respaldo por si falla.
     // ==========================================
     const FALLBACK_NEWS = [
       {
@@ -46,32 +36,27 @@
     // como CSV. No requiere login: es información pública sin datos de
     // clientes. Si falla o no está configurado, se queda con FALLBACK_NEWS.
     async function fetchChangelog() {
-      if (!CONFIG.changelogCsvUrl || CONFIG.changelogCsvUrl.startsWith("PON_AQUI")) {
-        return;
-      }
       try {
-        const resp = await fetchWithTimeout(CONFIG.changelogCsvUrl);
+        // ?v=fecha evita que el navegador muestre un historial viejo en caché.
+        const resp = await fetchWithTimeout(`${CONFIG.changelogUrl}?v=${Date.now()}`);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
-        const text = await resp.text();
-        const rows = csvToJSON(text);
-
-        const parsed = rows
-          .filter(r => r.version && r.titulo)
+        const rows = await resp.json();
+        const parsed = (Array.isArray(rows) ? rows : [])
+          .filter(r => r && r.version && r.titulo)
           .map(r => ({
-            version: r.version.trim(),
-            date: (r.fecha || "").trim(),
-            title: r.titulo.trim(),
-            desc: (r.descripcion || "").trim(),
-            icon: "bi-stars"
+            version: String(r.version).trim(),
+            date: String(r.fecha || "").trim(),
+            title: String(r.titulo).trim(),
+            desc: String(r.descripcion || "").trim(),
+            icon: r.icono || "bi-stars"
           }));
-
         if (parsed.length > 0) {
-          parsed.sort((a, b) => new Date(b.date) - new Date(a.date));
+          parsed.sort((x, y) => new Date(y.date) - new Date(x.date));
           SYSTEM_NEWS = parsed;
           cacheSet(localStorage, CHANGELOG_CACHE_KEY, parsed);
         }
       } catch (e) {
-        console.error("No se pudo cargar el changelog, usando respaldo local.", e);
+        console.error("No se pudo cargar el historial de novedades, usando respaldo.", e);
       }
     }
 
@@ -416,7 +401,10 @@
       document.body.style.display = "block";
     }
 
-    const UPLOAD_DOCS_URL = "https://script.google.com/macros/s/AKfycbwCcsxBDJxWKPnKmybNXQ9K-969jWOwQ2sJmbhPHf-aoR75z4mZ-BiDk8BrXrLXs5Pu/exec";
+    // v8: la subida de documentos ya no usa un script aparte. Va al mismo
+    // backend (acción "upload"), con la sesión del cliente, y el archivo se
+    // guarda en Google Drive: VEHICULOS/<ID>/Pendientes, para aprobarlo
+    // desde el panel de administración.
 
     // ÚNICO endpoint nuevo: reemplaza a CAPTCHA_VERIFY_URL y al anterior
     // CHANGE_PASSWORD_URL. Maneja login, renovación de sesión, branding
@@ -1294,6 +1282,8 @@
         const base64Data = await fileToBase64(file);
 
         const payload = {
+          action: "upload",
+          sessionToken: sessionStorage.getItem(sessionTokenKey(globalIdURL)) || "",
           clienteId: globalIdURL,
           tipoDoc: tipoDoc,
           placa: placa,
@@ -1302,19 +1292,19 @@
           base64Data: base64Data
         };
 
-        const resp = await fetch(UPLOAD_DOCS_URL, {
+        const resp = await fetchWithTimeout(SECURE_BACKEND_URL, {
           method: "POST",
           body: JSON.stringify(payload)
-        });
+        }, 90000);
         const data = await resp.json();
 
         if (data.success) {
-          statusDiv.textContent = "¡Documento enviado! Lo revisaremos pronto.";
+          statusDiv.textContent = data.message || "¡Documento enviado! Lo revisaremos pronto.";
           statusDiv.className = 'upload-status ok';
           if (fileInput) fileInput.value = "";
           setTimeout(() => { toggleUploadPanel(); }, 2000);
         } else {
-          statusDiv.textContent = "Hubo un problema al subir el documento. Intenta de nuevo.";
+          statusDiv.textContent = data.message || "Hubo un problema al subir el documento. Intenta de nuevo.";
           statusDiv.className = 'upload-status err';
         }
       } catch (err) {
