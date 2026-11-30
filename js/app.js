@@ -2,7 +2,7 @@
     const CONFIG = {
       title: "Documentos Vehiculares",
       brand: "TECH® | RdeG | 2026",
-      version: "v8.0.0",
+      version: "v8.0.1",
       logo: "img/Tech-logo.svg",
       phone: "50241084481",
       waMsg: "Hola TECH®, solicito soporte para el ID: ",

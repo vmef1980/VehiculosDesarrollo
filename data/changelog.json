@@ -1,5 +1,11 @@
 [
   {
+    "version": "v8.0.1",
+    "fecha": "2026-11-29",
+    "titulo": "Manual renovado y nuevos precios",
+    "descripcion": "El manual ahora tiene el mismo diseño del portal, con secciones más claras. Nueva página de inicio con información del llavero, compatibilidad con Android, iPhone, tablets y computadoras, y precios actualizados del mantenimiento anual."
+  },
+  {
     "version": "v8.0.0",
     "fecha": "2026-11-29",
     "titulo": "Miniaturas, vencimientos y portal más rápido",
