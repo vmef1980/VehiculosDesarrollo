@@ -2,1321 +2,341 @@
 <html lang="es-GT">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manual de Usuario — Portal de Documentación Vehicular | Tech® by RdeG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Manual: cómo usar tu llavero y tu portal | TECH®</title>
+  <meta name="description" content="Guía fácil, paso a paso y con imágenes reales, para usar tu llavero NFC y tu portal de documentos vehiculares.">
+  <link rel="icon" href="img/Tech-v2.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <link rel="icon" href="img/Tech-v2.ico" type="image/x-icon">
   <style>
     :root {
-      --brand:       #1a4a8a;
-      --brand-light: #e8f0fb;
-      --brand-mid:   #4a7fc1;
-      --green:       #2e7d32;
-      --green-bg:    #e8f5e9;
-      --amber:       #f57f17;
-      --amber-bg:    #fff8e1;
-      --red:         #c62828;
-      --red-bg:      #fce4ec;
-      --text:        #1a1a2e;
-      --text-sec:    #4a4a6a;
-      --text-muted:  #8888aa;
-      --border:      #e0e0ee;
-      --surface:     #f7f8fc;
-      --white:       #ffffff;
-      --radius:      12px;
-      --wa:          #25D366;
-      --shadow-sm:   0 2px 8px rgba(26,74,138,0.06);
-      --shadow-md:   0 8px 24px rgba(26,74,138,0.10);
-      --transition:  all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --fs: 19px;                 /* tamaño de letra base (los botones A- / A+ lo cambian) */
+      --brand: #7c3aed; --brand-soft: #f3ecff;
+      --text: #1a1a1a; --text2: #444; --bg: #fbfaf7; --card: #fff; --line: #e6e2da;
+      --ok: #1b7a3a; --ok-bg: #e5f6ea; --warn: #8a5a00; --warn-bg: #fff4d6; --err: #b42318; --err-bg: #fde8e7;
+      --wa: #1faa59;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: var(--fs); scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: var(--brand); }
+    img, video { max-width: 100%; display: block; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 1.1rem; }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Barra superior */
+    .top { position: sticky; top: 0; z-index: 10; background: rgba(251,250,247,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: .6rem; height: 3.4rem; }
+    .top strong { font-size: .95rem; margin-right: auto; display: flex; align-items: center; gap: .45rem; }
+    .top strong i { color: var(--brand); }
+    .tbtn { border: 2px solid var(--line); background: #fff; border-radius: .7rem; min-width: 2.6rem; height: 2.4rem; padding: 0 .6rem; font-size: .85rem; font-weight: 800; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: .3rem; }
+    .tbtn:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--surface);
-      color: var(--text);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(circle at 100% 0%, rgba(26,74,138,0.03) 0%, transparent 50%),
-                        radial-gradient(circle at 0% 100%, rgba(74,127,193,0.03) 0%, transparent 50%);
-      background-attachment: fixed;
-    }
+    /* Portada */
+    .hero { padding: 2.2rem 0 1.4rem; text-align: center; }
+    .hero h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; }
+    .hero h1 span { color: var(--brand); }
+    .hero p { color: var(--text2); margin: .7rem auto 0; max-width: 34rem; }
+    .pill { display: inline-block; background: var(--brand-soft); color: var(--brand); font-weight: 800; font-size: .8rem; padding: .25rem .8rem; border-radius: 99px; margin-bottom: .8rem; }
 
-    /* ─── TOP BAR ─── */
-    .topbar {
-      background: rgba(26, 74, 138, 0.95);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      padding: 0.75rem 1.75rem;
-      display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .topbar-left { display: flex; align-items: center; gap: 12px; }
-    .topbar-icon {
-      width: 38px; height: 38px;
-      background: rgba(255,255,255,0.15); border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; font-size: 18px;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.2);
-    }
-    .topbar-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
-    .topbar-sub   { font-size: 11px; opacity: 0.75; margin-top: 1px; }
-    
-    .topbar-actions { display: flex; gap: 10px; align-items: center; }
-    .btn-pdf {
-      background: #fff; color: var(--brand);
-      border: none; border-radius: 9px;
-      padding: 8px 16px; font-size: 12px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; gap: 7px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      transition: var(--transition);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    .btn-pdf:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); opacity: .95; }
+    /* Índice con botones grandes */
+    .index { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .7rem; margin: 1.2rem 0 2rem; }
+    .index a { background: var(--card); border: 2px solid var(--line); border-radius: 1rem; padding: .9rem .8rem; text-decoration: none; color: var(--text); font-weight: 700; font-size: .92rem; display: flex; align-items: center; gap: .7rem; line-height: 1.3; min-width: 0; overflow-wrap: break-word; }
+    .index a:hover, .index a:focus-visible { border-color: var(--brand); }
+    .index .e { font-size: 1.6rem; flex-shrink: 0; }
 
-    /* Quick Search inside topbar or header */
-    .search-container {
-      position: relative;
-      max-width: 860px;
-      margin: 1.5rem auto 0;
-      padding: 0 1.5rem;
-    }
-    .search-input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-input-wrapper i {
-      position: absolute;
-      left: 16px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-    .search-input {
-      width: 100%;
-      padding: 12px 16px 12px 46px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 13px;
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-    }
-    .search-input:focus {
-      outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(26,74,138,0.12);
-    }
+    /* Secciones */
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 1.3rem; padding: 1.5rem 1.3rem; margin-bottom: 1.3rem; scroll-margin-top: 4rem; }
+    .sh { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+    .n { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+    h2 { font-size: 1.4rem; line-height: 1.25; }
+    .intro { color: var(--text2); margin-bottom: 1rem; }
 
-    /* ─── PAGE ─── */
-    .page { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.5rem 4rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: start; }
+    .phone { background: #111; border-radius: 1.8rem; padding: .55rem; box-shadow: 0 12px 30px rgba(0,0,0,.18); max-width: 290px; margin: 0 auto; }
+    .phone img { border-radius: 1.35rem; width: 100%; }
+    .cap { text-align: center; font-size: .78rem; color: var(--text2); margin-top: .5rem; }
 
-    /* ─── COVER ─── */
-    .cover {
-      background: linear-gradient(135deg, #1a4a8a 0%, #285da8 100%);
-      border-radius: 20px;
-      padding: 3.5rem 2.5rem; color: #fff; text-align: center;
-      margin-bottom: 2.5rem; position: relative; overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-    .cover::before {
-      content:''; position:absolute; top:-80px; right:-80px;
-      width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,.07);
-      pointer-events: none;
-    }
-    .cover::after {
-      content:''; position:absolute; bottom:-60px; left:-60px;
-      width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.05);
-      pointer-events: none;
-    }
-    .cover-icon { 
-      font-size: 3.5rem; margin-bottom: 1.2rem; display: inline-block;
-      background: rgba(255,255,255,0.12); width: 80px; height: 80px; line-height: 80px;
-      border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-    }
-    .cover h2   { font-size: 28px; font-weight: 800; margin-bottom: .5rem; letter-spacing: -0.02em; }
-    .cover p    { font-size: 14px; opacity: .85; margin-bottom: 1.5rem; }
-    .cover-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .cover-badge {
-      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
-      border-radius: 20px; padding: 6px 14px; font-size: 11.5px; font-weight: 600;
-      backdrop-filter: blur(5px); display: inline-flex; align-items: center; gap: 6px;
-    }
+    ol.steps { list-style: none; counter-reset: s; display: grid; gap: .8rem; }
+    ol.steps li { counter-increment: s; display: flex; gap: .8rem; align-items: flex-start; }
+    ol.steps li > span { min-width: 0; overflow-wrap: anywhere; }
+    ol.steps li::before { content: counter(s); background: var(--brand-soft); color: var(--brand); font-weight: 800; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: .95rem; margin-top: .1rem; }
 
-    /* ─── TOC ─── */
-    .toc {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem; margin-bottom: 2.5rem;
-      box-shadow: var(--shadow-sm);
-    }
-    .toc-title {
-      font-size: 11px; font-weight: 800; color: var(--text-muted);
-      text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.25rem;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .toc-item {
-      display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: 8px;
-      text-decoration: none; color: var(--text); font-size: 13px; font-weight: 500;
-      transition: var(--transition); border: 1px solid transparent;
-    }
-    .toc-item:hover { 
-      background: var(--brand-light); color: var(--brand); 
-      border-color: rgba(26,74,138,0.15);
-      transform: translateX(3px);
-    }
-    .toc-num {
-      width: 24px; height: 24px; background: var(--brand-light); color: var(--brand);
-      border-radius: 50%; font-size: 10.5px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: var(--transition);
-    }
-    .toc-item:hover .toc-num { background: var(--brand); color: #fff; }
+    .tip { display: flex; gap: .7rem; border-radius: 1rem; padding: .9rem 1rem; margin-top: 1rem; font-size: .95rem; background: #eef6ff; border: 1px solid #cfe3fb; }
+    .tip .e { font-size: 1.4rem; line-height: 1.2; }
+    .tip.warn { background: var(--warn-bg); border-color: #f4dc9c; }
+    .tip.ok { background: var(--ok-bg); border-color: #b9e4c6; }
 
-    /* ─── SECTION ─── */
-    .section { 
-      margin-bottom: 3rem; scroll-margin-top: 85px; 
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-sm);
-      transition: var(--transition);
-    }
-    .section:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(26,74,138,0.2);
-    }
-    .section-header {
-      display: flex; align-items: center; gap: 14px;
-      margin-bottom: 1.4rem; padding-bottom: 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .sec-num {
-      width: 40px; height: 40px; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 100%); color: #fff;
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 16px; font-weight: 800; flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(26,74,138,0.25);
-    }
-    .section-header h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
-    .section-intro { font-size: 14px; color: var(--text-sec); line-height: 1.75; margin-bottom: 1.5rem; }
+    .k { display: inline-flex; align-items: center; gap: .3rem; background: #1a1a1a; color: #fff; padding: .05rem .55rem; border-radius: .45rem; font-size: .85em; font-weight: 700; }
+    .k.p { background: var(--brand); }
 
-    /* ─── MOCK FRAME ─── */
-    .mock {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; margin-bottom: 1.5rem;
-      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
-    }
+    /* Colores */
+    .colors { display: grid; gap: .7rem; }
+    .color { display: flex; align-items: center; gap: .9rem; border-radius: 1rem; padding: .9rem 1rem; font-weight: 600; }
+    .color .dot { width: 1.8rem; height: 1.8rem; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1rem; }
+    .color.g { background: var(--ok-bg); } .color.g .dot { background: var(--ok); }
+    .color.y { background: var(--warn-bg); } .color.y .dot { background: #d19000; }
+    .color.r { background: var(--err-bg); } .color.r .dot { background: var(--err); }
+    .color small { display: block; font-weight: 500; color: var(--text2); font-size: .85rem; }
 
-    .m-fixed-header {
-      background: var(--brand); padding: .75rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .m-header-left { display: flex; align-items: center; gap: 10px; }
-    .m-logo-box {
-      width: 30px; height: 30px; background: rgba(255,255,255,.18);
-      border-radius: 8px; display: flex; align-items: center; justify-content: center;
-    }
-    .m-header-title { color: rgba(255,255,255,.95); font-size: 12px; font-weight: 600; }
-    .m-btn-logout {
-      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
-      border-radius: 8px; color: #fff; padding: 5px 10px; font-size: 11px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      display: flex; align-items: center; gap: 6px; backdrop-filter: blur(4px);
-    }
+    /* NFC */
+    .media2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .8rem; margin: 1rem 0; }
+    .media2 img, .media2 video { border-radius: 1rem; width: 100%; height: 260px; object-fit: cover; }
 
-    .m-sel-bar {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: .75rem 1.25rem; display: flex; gap: .75rem; align-items: center;
-    }
-    .m-selector-container { position: relative; flex: 1; }
-    .m-select {
-      width: 100%; border: 1px solid var(--border);
-      border-radius: 9px; padding: 8px 32px 8px 12px;
-      font-size: 12px; color: var(--text-sec);
-      background: var(--white); appearance: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      box-shadow: var(--shadow-sm);
-    }
-    .m-chevron {
-      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      color: var(--brand); font-size: 11px; pointer-events: none;
-    }
-    .m-btn-upload {
-      background: var(--brand); color: #fff; border: none;
-      border-radius: 9px; padding: 8px 14px; font-size: 11.5px; font-weight: 700;
-      white-space: nowrap; display: flex; align-items: center; gap: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      box-shadow: 0 2px 6px rgba(26,74,138,0.2);
-    }
+    /* Preguntas */
+    details { border: 2px solid var(--line); border-radius: 1rem; margin-bottom: .6rem; background: #fff; }
+    summary { cursor: pointer; padding: .9rem 1rem; font-weight: 700; list-style: none; display: flex; gap: .6rem; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; margin-left: auto; font-size: 1.4rem; color: var(--brand); font-weight: 800; }
+    details[open] summary::after { content: "−"; }
+    details[open] { border-color: var(--brand); }
+    details .ans { padding: 0 1rem 1rem; color: var(--text2); }
 
-    /* ─── PIN SCREEN ─── */
-    .m-pin-screen { background: var(--surface); padding: 2rem; }
-    .m-pin-container {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius); max-width: 320px; margin: 0 auto;
-      padding: 2rem; text-align: center;
-      box-shadow: var(--shadow-md);
-    }
-    .m-pin-logo {
-      width: 52px; height: 52px; background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 100%);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 1.2rem; color: #fff; font-size: 22px;
-      box-shadow: 0 6px 16px rgba(26,74,138,0.3);
-    }
-    .m-pin-container h4 { font-size: 15px; font-weight: 700; margin-bottom: .4rem; }
-    .m-pin-container > p { font-size: 11.5px; color: var(--text-sec); margin-bottom: 1.2rem; line-height: 1.5; }
-    .m-pin-input {
-      border: 1px solid var(--border); border-radius: 9px; padding: 10px;
-      width: 100%; text-align: center; font-size: 20px; letter-spacing: .5rem;
-      color: var(--text-muted); background: var(--surface); margin-bottom: .8rem;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.03);
-    }
-    .m-captcha {
-      border: 1px solid var(--border); border-radius: 8px;
-      padding: 9px 12px; display: flex; align-items: center; gap: 8px;
-      margin-bottom: .8rem; background: var(--white);
-      box-shadow: var(--shadow-sm);
-    }
-    .m-captcha-box { width: 18px; height: 18px; border: 2px solid #4a90d9; border-radius: 4px; flex-shrink: 0; background: #f0f6ff; }
-    .m-captcha span { font-size: 11.5px; color: var(--text-sec); font-weight: 500; }
-    .m-btn-unlock {
-      background: var(--brand); color: #fff; border: none;
-      border-radius: 9px; padding: 10px; width: 100%;
-      font-size: 12.5px; font-weight: 700; margin-bottom: .6rem;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      box-shadow: 0 4px 12px rgba(26,74,138,0.25);
-    }
-    .m-btn-pin-support {
-      background: var(--wa); color: #fff; border: none;
-      border-radius: 9px; padding: 9px; width: 100%;
-      font-size: 11.5px; font-weight: 600;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      text-decoration: none;
-      box-shadow: 0 3px 10px rgba(37,211,102,0.25);
-    }
-    .m-pin-commercial-footer {
-      margin-top: 1.5rem; padding-top: 1.2rem;
-      border-top: 1px solid var(--border); text-align: center;
-    }
-    .m-pin-commercial-footer p { font-size: 11.5px; color: var(--text-muted); margin-bottom: .6rem; }
-    .m-btn-commercial-cta {
-      background: var(--brand-light); color: var(--brand);
-      border: 1px solid #c0d3f0; border-radius: 9px;
-      padding: 8px 16px; font-size: 11.5px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      text-decoration: none;
-      transition: var(--transition);
-    }
+    /* Precios */
+    .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; text-align: center; }
+    .price { border: 2px solid var(--line); border-radius: 1rem; padding: 1rem .5rem; }
+    .price b { display: block; font-size: 1.8rem; color: var(--brand); }
 
-    /* ─── LOADER ─── */
-    .m-loader {
-      background: var(--white); padding: 3rem 1.5rem; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
-    }
-    .m-spinner {
-      width: 40px; height: 40px;
-      border: 3.5px solid var(--brand-light);
-      border-top-color: var(--brand);
-      border-radius: 50%;
-      animation: spin 0.9s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .m-loader p { font-size: 12.5px; color: var(--text-sec); font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 99px; padding: .85rem 1.4rem; font-weight: 800; text-decoration: none; font-size: 1rem; border: none; cursor: pointer; }
+    .btn.wa { background: var(--wa); color: #fff; }
+    .help { text-align: center; }
+    footer { text-align: center; color: var(--text2); font-size: .8rem; padding: 1.5rem 0 3rem; }
 
-    /* ─── VEHICLE CARDS ─── */
-    .m-content-body { padding: 1.25rem; }
-    .m-v-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .m-v-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1rem;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
+    @media (max-width: 680px) {
+      :root { --fs: 18px; }
+      .row { grid-template-columns: 1fr; }
+      .row .phone { order: -1; max-width: 260px; }
+      .hero h1 { font-size: 1.65rem; }
+      .media2 img, .media2 video { height: 200px; }
+      .prices { grid-template-columns: 1fr; }
+      .top strong span { display: none; }
     }
-    .m-v-card:hover {
-      border-color: var(--brand-mid);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(26,74,138,0.08);
-    }
-    .m-plate {
-      background: var(--brand); color: #fff; border-radius: 7px;
-      padding: 4px 10px; font-size: 11.5px; font-weight: 800;
-      display: inline-block; margin-bottom: 6px; letter-spacing: .05em;
-      box-shadow: 0 2px 5px rgba(26,74,138,0.2);
-    }
-    .m-v-model { font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px; font-weight: 500; }
-    .m-doc-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 0; border-bottom: 1px solid var(--border);
-    }
-    .m-doc-row:last-child { border-bottom: none; }
-    .m-doc-name { font-size: 11.5px; color: var(--text-sec); display: flex; align-items: center; gap: 6px; font-weight: 500; }
-    .badge { font-size: 10.5px; padding: 3px 10px; border-radius: 12px; font-weight: 700; letter-spacing: 0.02em; }
-    .badge-ok   { background: var(--green-bg); color: var(--green); border: 1px solid rgba(46,125,50,0.15); }
-    .badge-warn { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,127,23,0.15); }
-    .badge-off  { background: var(--red-bg);   color: var(--red); border: 1px solid rgba(198,40,40,0.15); }
-
-    /* ─── v8: MENÚ, VEHÍCULO Y DOCUMENTOS ─── */
-    .m-btn-menu {
-      background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.25);
-      border-radius: 20px; padding: 6px 12px; font-size: 11.5px; font-weight: 700;
-      display: flex; align-items: center; gap: 6px; position: relative; cursor: default;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-    .m-btn-menu .m-dot-new { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #e53935; }
-    .m-menu-list { background: var(--white); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-md); max-width: 240px; margin: 10px 10px 10px auto; padding: 4px; }
-    .m-menu-list div { display: flex; align-items: center; gap: 10px; padding: 8px 10px; font-size: 12px; font-weight: 600; color: var(--text); border-radius: 7px; }
-    .m-menu-list i { color: var(--brand); width: 16px; }
-    .m-menu-list .m-new { margin-left: auto; background: #e53935; color: #fff; font-size: 9.5px; padding: 1px 7px; border-radius: 10px; }
-    .m-menu-list .m-danger, .m-menu-list .m-danger i { color: var(--red); }
-    .m-veh { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
-    .m-veh-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--white); }
-    .m-veh-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--brand-light); color: var(--brand); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
-    .m-veh-id { font-size: 11px; color: var(--text-muted); line-height: 1.3; }
-    .m-veh-type { display: inline-block; font-size: 9px; font-weight: 800; text-transform: uppercase; border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--text-muted); margin-top: 2px; }
-    .m-veh-head .m-plate { margin: 0 0 0 auto; }
-    .m-doc { padding: 12px; border-bottom: 1px solid var(--border); }
-    .m-doc:last-child { border-bottom: none; }
-    .m-doc-top { display: flex; align-items: center; gap: 10px; }
-    .m-thumb { width: 64px; height: 40px; border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0; position: relative;
-      background: repeating-linear-gradient(0deg, #fff 0 5px, #e8edf4 5px 6px); }
-    .m-thumb::after { content: "\F14D"; font-family: bootstrap-icons; position: absolute; right: 3px; bottom: 3px; font-size: 9px; background: rgba(0,0,0,.6); color: #fff; border-radius: 4px; padding: 1px 3px; }
-    .m-doc-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
-    .m-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; border-radius: 12px; padding: 2px 9px; margin-top: 3px; }
-    .m-chip.ok { background: var(--green-bg); color: var(--green); }
-    .m-chip.warn { background: var(--amber-bg); color: var(--amber); }
-    .m-chip.off { background: var(--red-bg); color: var(--red); }
-    .m-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .m-act { border: 1px solid var(--border); border-radius: 8px; background: var(--white); padding: 7px 4px; font-size: 10.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text); }
-    .m-act i { font-size: 14px; color: var(--brand); }
-    .m-act.pri { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .m-act.pri i { color: #fff; }
-    .m-act.sat i { color: #1e88e5; }
-    .m-alert { border: 1px solid rgba(198,40,40,.25); background: var(--red-bg); border-radius: 10px; padding: 10px 12px; font-size: 11.5px; color: var(--text-sec); margin-bottom: 12px; }
-    .m-alert b { color: var(--red); }
-
-    /* ─── UPLOAD PANEL ─── */
-    .m-upload-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.5rem; max-width: 360px; margin: 0 auto;
-      box-shadow: var(--shadow-sm);
-    }
-    .m-upload-header {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: .6rem;
-    }
-    .m-upload-header h4 { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--text); }
-    .m-btn-close {
-      background: none; border: none; color: var(--text-muted);
-      font-size: 14px; cursor: default;
-    }
-    .m-upload-hint { font-size: 11.5px; color: var(--text-sec); margin-bottom: 1.2rem; line-height: 1.55; }
-    .m-upload-label {
-      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
-      letter-spacing: .06em; color: var(--text-muted); display: block; margin-bottom: 6px;
-    }
-    .m-upload-select {
-      width: 100%; border: 1px solid var(--border); border-radius: 8px;
-      padding: 9px 12px; font-size: 12px; background: var(--white);
-      margin-bottom: .9rem; font-family: 'Plus Jakarta Sans', sans-serif;
-      box-shadow: var(--shadow-sm);
-    }
-    .m-file-input {
-      width: 100%; border: 2px dashed var(--border); border-radius: 10px;
-      padding: 1.5rem; text-align: center; margin-bottom: .9rem;
-      background: var(--white); color: var(--text-muted); font-size: 11.5px;
-      transition: var(--transition);
-    }
-    .m-file-input i { font-size: 26px; display: block; margin-bottom: 6px; color: var(--brand-mid); }
-    .m-btn-submit {
-      background: var(--brand); color: #fff; border: none; border-radius: 9px;
-      padding: 10px; width: 100%; font-size: 12.5px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      box-shadow: 0 4px 12px rgba(26,74,138,0.25);
-    }
-
-    /* ─── MODAL ─── */
-    .m-modal-bg {
-      background: linear-gradient(135deg, #081028 0%, #122045 100%); border-radius: var(--radius);
-      padding: 2.2rem; text-align: center; position: relative;
-      min-height: 240px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 1rem;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
-    }
-    .m-close-v {
-      position: absolute; top: 12px; right: 12px;
-      background: rgba(255,255,255,.15); border: none;
-      border-radius: 8px; width: 32px; height: 32px;
-      color: #fff; font-size: 14px; cursor: default;
-      display: flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(4px);
-    }
-    .m-modal-img {
-      background: #1e2a45; border-radius: 10px;
-      width: 220px; height: 130px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 42px; color: rgba(255,255,255,.25);
-      border: 1px solid rgba(255,255,255,0.1);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-    }
-    .m-rotate-btn {
-      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25);
-      border-radius: 8px; color: #fff; padding: 8px 16px; font-size: 12px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      display: inline-flex; align-items: center; gap: 6px; backdrop-filter: blur(4px);
-      transition: var(--transition);
-    }
-    .m-rotate-btn:hover { background: rgba(255,255,255,.22); }
-
-    /* ─── FOOTER ─── */
-    .m-footer {
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding: .85rem 1.25rem;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .m-footer-ver { font-size: 10.5px; color: var(--text-muted); font-weight: 600; margin-bottom: 1px; }
-    .m-footer-brand { font-size: 12.5px; color: var(--brand); font-weight: 700; }
-    .m-wa-link {
-      background: var(--wa); color: #fff; border: none;
-      border-radius: 8px; padding: 6px 14px; font-size: 11.5px; font-weight: 700;
-      display: flex; align-items: center; gap: 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif; cursor: default;
-      text-decoration: none;
-      box-shadow: 0 3px 10px rgba(37,211,102,0.25);
-    }
-
-    /* ─── LEGAL BADGE ─── */
-    .m-legal { padding: 1rem 1.25rem; }
-    .m-legal-row {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 9px 0; border-bottom: 1px solid var(--border);
-    }
-    .m-legal-row:last-child { border-bottom: none; }
-    .m-legal-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
-    .icon-security { color: var(--brand); }
-    .icon-warning  { color: var(--amber); }
-    .icon-info     { color: var(--brand-mid); }
-    .m-legal-text  { font-size: 11.5px; color: var(--text-sec); line-height: 1.55; }
-    .m-legal-text strong { display: block; color: var(--text); font-size: 12px; margin-bottom: 2px; font-weight: 700; }
-
-    /* ─── FLOW STEPS ─── */
-    .flow {
-      display: flex; border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; margin-bottom: 1.5rem;
-      box-shadow: var(--shadow-sm); background: var(--white);
-    }
-    .flow-step {
-      flex: 1; padding: 12px 8px; text-align: center;
-      background: var(--white); border-right: 1px solid var(--border);
-      transition: var(--transition);
-    }
-    .flow-step:hover { background: var(--brand-light); }
-    .flow-step:last-child { border-right: none; }
-    .flow-n {
-      width: 22px; height: 22px; background: var(--brand-light); color: var(--brand);
-      border-radius: 50%; font-size: 11px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; margin: 0 auto 6px;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
-    }
-    .flow-step p { font-size: 11px; color: var(--text-sec); line-height: 1.4; font-weight: 500; }
-
-    /* ─── NFC SECTION SPECIAL ─── */
-    .nfc-hero { margin-bottom: 1.2rem; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
-    .nfc-hero img {
-      width: 100%; height: auto; display: block;
-      border: 1px solid var(--border); border-radius: var(--radius);
-      transition: transform 0.4s ease;
-    }
-    .nfc-hero:hover img { transform: scale(1.015); }
-    .nfc-hero-caption {
-      font-size: 12px; color: var(--text-muted); text-align: center;
-      margin-top: .6rem; font-style: italic; font-weight: 500;
-    }
-    .nfc-photos {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .nfc-photo-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
-      box-shadow: var(--shadow-sm); transition: var(--transition);
-    }
-    .nfc-photo-card:hover {
-      box-shadow: var(--shadow-md); transform: translateY(-2px);
-    }
-    .nfc-photo-card img, .nfc-photo-card video {
-      width: 100%; height: 210px; object-fit: cover; display: block;
-    }
-    .nfc-photo-label {
-      padding: .75rem 1rem; font-size: 11.5px; color: var(--text-sec);
-      display: flex; align-items: center; gap: 8px; font-weight: 600;
-      background: var(--surface); border-top: 1px solid var(--border);
-    }
-
-    /* ─── STEP LIST ─── */
-    .steps { list-style: none; margin-bottom: 1.5rem; }
-    .steps li {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 10px 0; border-bottom: 1px solid var(--border);
-    }
-    .steps li:last-child { border-bottom: none; }
-    .dot { width: 8px; height: 8px; background: var(--brand); border-radius: 50%; flex-shrink: 0; margin-top: 9px; box-shadow: 0 0 0 3px var(--brand-light); }
-    .steps li p { font-size: 13.5px; color: var(--text-sec); line-height: 1.65; }
-    .steps li strong { color: var(--text); font-weight: 700; }
-
-    /* ─── TIPS ─── */
-    .tip {
-      border-radius: 10px; padding: 1rem 1.25rem;
-      display: flex; gap: 11px; align-items: flex-start;
-      margin-bottom: 1.2rem; font-size: 13.5px; line-height: 1.6;
-      box-shadow: var(--shadow-sm);
-    }
-    .tip i { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-    .tip-info  { background: var(--brand-light); color: #0d3166; border: 1px solid #c0d3f0; }
-    .tip-warn  { background: var(--amber-bg);   color: #6b3900; border: 1px solid #fce09a; }
-    .tip-ok    { background: var(--green-bg);   color: #1b5e20; border: 1px solid #a5d6a7; }
-
-    /* ─── LEGEND ─── */
-    .legend { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 1.2rem; padding: 0.75rem 1rem; background: var(--surface); border-radius: 10px; border: 1px solid var(--border); }
-    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-sec); font-weight: 500; }
-
-    hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
-
-    /* Highlight class for search filter */
-    .section.hidden-search { display: none !important; }
-    
-    /* Interactive toast notification */
-    .toast-msg {
-      position: fixed; bottom: 25px; right: 25px; background: #1a1a2e; color: #fff;
-      padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 1000; display: flex; align-items: center; gap: 10px;
-      transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-    .toast-msg.show { transform: translateY(0); opacity: 1; }
-
-    /* ─── PRINT ─── */
     @media print {
-      .topbar, .search-container { display: none !important; }
+      .top, .index, .no-print { display: none !important; }
+      section { break-inside: avoid; border: none; padding: .5rem 0; }
+      .phone { box-shadow: none; max-width: 220px; }
       body { background: #fff; }
-      .page { padding: 1rem; max-width: 100%; }
-      .section { border: none; box-shadow: none; padding: 1rem 0; margin-bottom: 2rem; }
-      .cover, .m-fixed-header, .m-btn-unlock, .m-btn-pin-support,
-      .m-btn-upload, .m-plate, .m-btn-submit, .m-wa-link,
-      .badge-ok, .badge-warn, .badge-off,
-      .tip, .m-modal-bg {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .section { page-break-inside: avoid; }
-      .mock    { page-break-inside: avoid; }
-    }
-
-    @media (max-width: 580px) {
-      .toc-grid { grid-template-columns: 1fr; }
-      .m-v-grid { grid-template-columns: 1fr; }
-      .nfc-photos { grid-template-columns: 1fr; }
-      .topbar-sub { display: none; }
-      .page { padding: 1rem; }
-      .cover { padding: 2.5rem 1.25rem; }
-      .section { padding: 1.25rem; }
     }
   </style>
 </head>
-<body onselectstart="return false;" ondragstart="return false;">
+<body>
 
-  <!-- TOP BAR DEL MANUAL -->
-  <div class="topbar">
-    <div class="topbar-left">
-      <div class="topbar-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+<div class="top">
+  <div class="wrap">
+    <strong><i class="bi bi-book-half"></i> Manual <span>del portal</span></strong>
+    <button class="tbtn" onclick="fontSize(-1)" aria-label="Letra más pequeña">A−</button>
+    <button class="tbtn" onclick="fontSize(1)" aria-label="Letra más grande">A+</button>
+    <button class="tbtn" onclick="window.print()" aria-label="Imprimir o guardar como PDF"><i class="bi bi-printer"></i></button>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill">Versión <span id="manualVersion">v8.0.0</span></span>
+    <h1>Cómo usar tu <span>llavero</span> y tu <span>portal</span></h1>
+    <p>Explicado paso a paso, con imágenes reales. Toca un tema para ir directo. Si la letra se ve pequeña, toca <b>A+</b> arriba.</p>
+  </div>
+
+  <nav class="index" aria-label="Temas del manual">
+    <a href="#llavero"><span class="e">📱</span> Abrir el portal con el llavero</a>
+    <a href="#entrar"><span class="e">🔑</span> Entrar con mi contraseña</a>
+    <a href="#documentos"><span class="e">📄</span> Ver mis documentos</a>
+    <a href="#colores"><span class="e">🚦</span> ¿Qué significan los colores?</a>
+    <a href="#grande"><span class="e">🔍</span> Ver un documento en grande</a>
+    <a href="#pdf-sat"><span class="e">✅</span> PDF y verificación SAT</a>
+    <a href="#enviar"><span class="e">📤</span> Enviar un documento nuevo</a>
+    <a href="#menu"><span class="e">☰</span> El menú y mi contraseña</a>
+    <a href="#preguntas"><span class="e">❓</span> Preguntas frecuentes</a>
+    <a href="#precios"><span class="e">💰</span> Precios</a>
+  </nav>
+
+  <!-- 1 -->
+  <section id="llavero">
+    <div class="sh"><div class="n">1</div><h2>📱 Abre tu portal con el llavero</h2></div>
+    <p class="intro">Tu llavero tiene un chip escondido. Cuando acercas tu celular, tu portal se abre solo. No necesitas instalar nada.</p>
+    <div class="media2">
+      <img src="img/LlaverosConPlacaNFC-02.webp" loading="lazy" alt="Llavero con la placa del vehículo">
+      <video autoplay loop muted playsinline preload="metadata" poster="img/LlaverosConPlacaNFC-01-poster.webp" aria-label="Celular leyendo el llavero">
+        <source src="img/LlaverosConPlacaNFC-01.webm" type="video/webm">
+        <source src="img/LlaverosConPlacaNFC-01.mp4" type="video/mp4">
+      </video>
+    </div>
+    <ol class="steps">
+      <li><span><b>Desbloquea</b> tu celular.</span></li>
+      <li><span>Pon la <b>parte de atrás</b> del celular sobre el llavero, en el centro de la placa. En iPhone, usa la <b>parte de arriba</b> del teléfono.</span></li>
+      <li><span>Espera <b>1 o 2 segundos</b> sin moverlo.</span></li>
+      <li><span>Toca el aviso que aparece en la pantalla y se abrirá tu portal.</span></li>
+    </ol>
+    <div class="tip warn"><span class="e">⚠️</span><span>¿No pasa nada? En Android, revisa que el <b>NFC esté encendido</b>: baja la barra de arriba de la pantalla y toca el botón <b>NFC</b>. Si no lo encuentras, abre <b>Ajustes</b> y busca <b>"NFC"</b>.</span></div>
+    <div class="tip"><span class="e">💡</span><span>¿Tu celular no tiene NFC? No hay problema: también puedes abrir tu portal con el <b>enlace</b> que te enviamos por WhatsApp.</span></div>
+  </section>
+
+  <!-- 2 -->
+  <section id="entrar">
+    <div class="sh"><div class="n">2</div><h2>🔑 Entra con tu contraseña</h2></div>
+    <p class="intro">Tus documentos están protegidos. Solo tú puedes verlos con tu contraseña.</p>
+    <div class="row">
+      <ol class="steps">
+        <li><span>Escribe tu <b>contraseña</b> en el recuadro. Toca el ojito <i class="bi bi-eye"></i> si quieres ver lo que escribiste.</span></li>
+        <li><span>Marca la casilla <b>"No soy un robot"</b>.</span></li>
+        <li><span>Toca el botón <span class="k p">Ingresar</span>.</span></li>
+      </ol>
+      <div><div class="phone"><img src="img/manual/01-login.webp" alt="Pantalla de acceso con contraseña" loading="lazy"></div><p class="cap">Así se ve la pantalla de acceso</p></div>
+    </div>
+    <div class="tip"><span class="e">💡</span><span>¿Olvidaste tu contraseña? Toca <b>"Solicitar o recuperar mi PIN"</b> y te ayudamos por WhatsApp.</span></div>
+    <div class="tip ok"><span class="e">🙂</span><span>Después de entrar, tu celular te recuerda por unos días: no tendrás que escribir la contraseña cada vez.</span></div>
+  </section>
+
+  <!-- 3 -->
+  <section id="documentos">
+    <div class="sh"><div class="n">3</div><h2>📄 Tus documentos</h2></div>
+    <p class="intro">Cada vehículo aparece en un recuadro con su placa. Adentro están tu <b>Tarjeta de Circulación</b> y tu <b>Calcomanía</b>.</p>
+    <div class="row">
       <div>
-        <div class="topbar-title">Manual de Usuario · Portal de Documentación Vehicular</div>
-        <div class="topbar-sub">Tech® by RdeG</div>
+        <ol class="steps">
+          <li><span>Arriba ves tu <b>placa</b> y el tipo de vehículo, por ejemplo "Particular" o "Motocicleta".</span></li>
+          <li><span>A la izquierda de cada documento hay una <b>foto pequeña</b>.</span></li>
+          <li><span>Debajo del nombre está la <b>fecha de vencimiento</b>, con un color (lo explicamos en el paso 4).</span></li>
+          <li><span>Abajo tienes tres botones: <span class="k p"><i class="bi bi-eye-fill"></i> Ver</span> <span class="k"><i class="bi bi-download"></i> PDF</span> <span class="k"><i class="bi bi-shield-check"></i> Verificar SAT</span></span></li>
+        </ol>
+        <div class="tip"><span class="e">🚗</span><span>¿Tienes varios vehículos? Usa la barra <b>"Mostrar todos los vehículos"</b> para ver solo uno.</span></div>
       </div>
+      <div><div class="phone"><img src="img/manual/02-portal.webp" alt="Portal con los documentos del vehículo" loading="lazy"></div><p class="cap">Tu portal con tus documentos</p></div>
     </div>
-    <div class="topbar-actions">
-      <button class="btn-pdf" onclick="window.print()">
-        <i class="bi bi-download"></i> Descargar PDF
-      </button>
+  </section>
+
+  <!-- 4 -->
+  <section id="colores">
+    <div class="sh"><div class="n">4</div><h2>🚦 ¿Qué significan los colores?</h2></div>
+    <p class="intro">Funcionan como un semáforo y te dicen si tu documento está al día:</p>
+    <div class="row">
+      <div>
+        <div class="colors">
+          <div class="color g"><span class="dot"><i class="bi bi-check-lg"></i></span><div>Verde: "Vigente hasta el…"<small>Todo bien. Tu documento está al día.</small></div></div>
+          <div class="color y"><span class="dot"><i class="bi bi-exclamation-lg"></i></span><div>Amarillo: "Vence en … días"<small>Faltan 30 días o menos. Es momento de renovarlo.</small></div></div>
+          <div class="color r"><span class="dot"><i class="bi bi-x-lg"></i></span><div>Rojo: "Venció el…"<small>El documento ya venció. Renuévalo lo antes posible.</small></div></div>
+        </div>
+        <div class="tip warn"><span class="e">🔔</span><span>Si algo está en <b>amarillo o rojo</b>, verás un <b>aviso arriba</b> de tus vehículos con la lista.</span></div>
+        <div class="tip"><span class="e">📅</span><span><b>Prórroga 2026:</b> por el Decreto 19-2026, las calcomanías que vencían el 31 de julio de 2026 valen hasta el <b>31 de diciembre de 2026</b>. Tu portal ya lo muestra así.</span></div>
+      </div>
+      <div><div class="phone"><img src="img/manual/09-avisos.webp" alt="Aviso de un documento vencido y otro por vencer" loading="lazy"></div><p class="cap">Ejemplo: uno vencido (rojo) y uno por vencer (amarillo)</p></div>
     </div>
-  </div>
+  </section>
 
-  <!-- BUSCADOR INTERACTIVO EN TIEMPO REAL -->
-  <div class="search-container">
-    <div class="search-input-wrapper">
-      <i class="bi bi-search"></i>
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar en el manual (ej. contraseña, NFC, precios, subir documento)...">
+  <!-- 5 -->
+  <section id="grande">
+    <div class="sh"><div class="n">5</div><h2>🔍 Ver un documento en grande</h2></div>
+    <div class="row">
+      <ol class="steps">
+        <li><span>Toca la <b>foto pequeña</b> o el botón <span class="k p"><i class="bi bi-eye-fill"></i> Ver</span>.</span></li>
+        <li><span>Para <b>acercar</b>, separa dos dedos sobre la imagen o toca dos veces. En computadora, usa la rueda del ratón.</span></li>
+        <li><span>Si se ve de lado, toca <span class="k"><i class="bi bi-arrow-clockwise"></i> Voltear</span>.</span></li>
+        <li><span>Para guardar la imagen en tu celular, toca <span class="k"><i class="bi bi-download"></i> Descargar</span>.</span></li>
+        <li><span>Para salir, toca la <b>X</b> de arriba a la derecha.</span></li>
+      </ol>
+      <div><div class="phone"><img src="img/manual/04-visor.webp" alt="Documento abierto en pantalla completa" loading="lazy"></div><p class="cap">El documento en pantalla completa</p></div>
     </div>
-  </div>
+  </section>
 
-  <div class="page">
+  <!-- 6 -->
+  <section id="pdf-sat">
+    <div class="sh"><div class="n">6</div><h2>✅ PDF y verificación SAT</h2></div>
+    <ol class="steps">
+      <li><span><span class="k"><i class="bi bi-download"></i> PDF</span> abre el documento oficial en PDF para <b>guardarlo o imprimirlo</b>.</span></li>
+      <li><span><span class="k"><i class="bi bi-shield-check"></i> Verificar SAT</span> abre la <b>página oficial de la SAT</b>, la misma a la que lleva el código QR de tu documento. Sirve para demostrar que tu documento es auténtico.</span></li>
+    </ol>
+    <div class="tip"><span class="e">👮</span><span>Si una autoridad te pide tus documentos, puedes mostrarle tu portal y la verificación de la SAT desde tu celular.</span></div>
+    <div class="tip warn"><span class="e">⚪</span><span>Si un botón se ve <b>gris</b>, ese documento todavía no tiene ese archivo. Escríbenos y lo agregamos.</span></div>
+  </section>
 
-    <!-- PORTADA -->
-    <div class="cover">
-      <span class="cover-icon"><i class="bi bi-car-front-fill"></i></span>
-      <h2>Manual de Usuario</h2>
-      <p>Portal de Documentación Vehicular · Tech® by RdeG</p>
-      <div class="cover-badges">
-        <span class="cover-badge"><i class="bi bi-list-check"></i> 11 secciones</span>
-        <span class="cover-badge"><i class="bi bi-wifi"></i> Acceso por llavero NFC</span>
-        <span class="cover-badge"><i class="bi bi-phone-fill"></i> Versión <span id="manualVersion">v8.0.0</span></span>
-      </div>
+  <!-- 7 -->
+  <section id="enviar">
+    <div class="sh"><div class="n">7</div><h2>📤 Enviar un documento nuevo</h2></div>
+    <p class="intro">¿Renovaste tu tarjeta o tu calcomanía? Envíanos la foto desde tu portal y nosotros la publicamos.</p>
+    <div class="row">
+      <ol class="steps">
+        <li><span>Toca el botón <span class="k p"><i class="bi bi-cloud-upload-fill"></i> Subir mis documentos</span>.</span></li>
+        <li><span>Elige tu <b>placa</b>.</span></li>
+        <li><span>Elige qué documento es: <b>Tarjeta de Circulación</b> o <b>Calcomanía</b>.</span></li>
+        <li><span>Toca <b>"Elegir archivo"</b> y escoge la foto o el PDF.</span></li>
+        <li><span>Toca <span class="k p"><i class="bi bi-send-fill"></i> Enviar documento</span>. Verás el mensaje <b>"Documento recibido"</b>.</span></li>
+      </ol>
+      <div><div class="phone"><img src="img/manual/08-subir.webp" alt="Panel para enviar un documento" loading="lazy"></div><p class="cap">Enviar un documento</p></div>
     </div>
+    <div class="tip ok"><span class="e">📸</span><span><b>Para una buena foto:</b> buena luz, sin reflejos, el documento completo y el <b>código QR</b> bien enfocado.</span></div>
+    <div class="tip"><span class="e">⏳</span><span>Revisamos tu documento antes de publicarlo. Cuando lo aprobemos, aparecerá en tu portal con su nueva fecha.</span></div>
+  </section>
 
-    <!-- TABLA DE CONTENIDOS -->
-    <div class="toc">
-      <div class="toc-title"><i class="bi bi-grid-fill" style="color:var(--brand)"></i> Contenido Interactivo</div>
-      <div class="toc-grid">
-        <a href="#s0" class="toc-item"><span class="toc-num">1</span> Tu llavero NFC y cómo usarlo</a>
-        <a href="#s1" class="toc-item"><span class="toc-num">2</span> Pantalla de acceso con contraseña</a>
-        <a href="#s1b" class="toc-item"><span class="toc-num">3</span> Cambiar tu contraseña</a>
-        <a href="#s2" class="toc-item"><span class="toc-num">4</span> Carga inicial del expediente</a>
-        <a href="#s3" class="toc-item"><span class="toc-num">5</span> Barra de navegación y filtro</a>
-        <a href="#s3b" class="toc-item"><span class="toc-num">6</span> Novedades del sistema</a>
-        <a href="#s4" class="toc-item"><span class="toc-num">7</span> Documentos, vencimientos y SAT</a>
-        <a href="#s5" class="toc-item"><span class="toc-num">8</span> Subir documentos</a>
-        <a href="#s6" class="toc-item"><span class="toc-num">9</span> Ver documentos: zoom y descarga</a>
-        <a href="#s6b" class="toc-item"><span class="toc-num">10</span> Precios y mantenimiento</a>
-        <a href="#s7" class="toc-item"><span class="toc-num">11</span> Pie de página, soporte y avisos</a>
-      </div>
+  <!-- 8 -->
+  <section id="menu">
+    <div class="sh"><div class="n">8</div><h2>☰ El menú y tu contraseña</h2></div>
+    <p class="intro">Arriba a la derecha está el botón <span class="k"><i class="bi bi-list"></i> Menú</span>. Ahí encuentras:</p>
+    <div class="row">
+      <ol class="steps">
+        <li><span><b>📖 Manual de usuario:</b> esta guía.</span></li>
+        <li><span><b>🔔 Novedades:</b> las mejoras del portal. Un <b>punto rojo</b> en el Menú te avisa cuando hay algo nuevo.</span></li>
+        <li><span><b>🔑 Cambiar contraseña:</b> escribe tu contraseña actual y la nueva dos veces. Debe tener de 4 a 16 caracteres (letras, números o símbolos).</span></li>
+        <li><span><b>🚪 Cerrar sesión:</b> úsalo si prestas tu celular o usas una computadora que no es tuya.</span></li>
+      </ol>
+      <div><div class="phone"><img src="img/manual/05-menu.webp" alt="Menú abierto con sus opciones" loading="lazy"></div><p class="cap">El Menú abierto</p></div>
     </div>
-
-    <!-- ═══ SECCIÓN 0 — LLAVERO NFC ═══ -->
-    <div class="section" id="s0" data-keywords="nfc llavero chip placa 3d celular tecnologia">
-      <div class="section-header">
-        <div class="sec-num">1</div>
-        <h3>¿Qué es y cómo funciona el llavero NFC?</h3>
-      </div>
-      <p class="section-intro">
-        Tu llavero <strong>Tech® by RdeG</strong> es una réplica de placa impresa en 3D con un chip NFC integrado.
-        NFC es una tecnología de corto alcance que permite que dos dispositivos compartan información con solo
-        acercarlos — la misma tecnología que usas cuando pagas con el celular en una tienda. Al acercar tu teléfono
-        compatible al llavero, <strong>se abre automáticamente el portal con toda la documentación de tu vehículo</strong>,
-        sin necesidad de buscar ninguna aplicación ni escribir ningún link.
-      </p>
-
-      <!-- Imagen principal: NFC en acción -->
-      <div class="nfc-hero">
-        <img src="img/LlaverosConPlacaNFC-00.webp" width="720" height="1069" loading="lazy" decoding="async" alt="Llavero NFC con placa guatemalteca siendo leído por un celular">
-        <div class="nfc-hero-caption">
-          <i class="bi bi-wifi"></i> Acerca tu celular al llavero — el portal se abre solo
-        </div>
-      </div>
-
-      <!-- Fotos del llavero físico y demostración -->
-      <div class="nfc-photos">
-        <div class="nfc-photo-card">
-          <img src="img/LlaverosConPlacaNFC-02.webp" loading="lazy" decoding="async" alt="Llavero con placa de Guatemala impreso en 3D">
-          <div class="nfc-photo-label">
-            <i class="bi bi-printer-fill" style="color:var(--brand)"></i>
-            Llavero impreso en 3D con chip NFC
-          </div>
-        </div>
-        <div class="nfc-photo-card">
-          <video autoplay loop muted playsinline preload="metadata" poster="img/LlaverosConPlacaNFC-01-poster.webp" aria-label="Demostración del llavero en acción">
-            <source src="img/LlaverosConPlacaNFC-01.webm" type="video/webm">
-            <source src="img/LlaverosConPlacaNFC-01.mp4" type="video/mp4">
-          </video>
-          <div class="nfc-photo-label">
-            <i class="bi bi-phone-fill" style="color:var(--brand)"></i>
-            En acción: documentos de tu vehículo en un llavero
-          </div>
-        </div>
-      </div>
-
-      <!-- Flujo en 3 pasos -->
-      <div class="flow">
-        <div class="flow-step"><div class="flow-n">1</div><p>Activa el NFC en tu celular</p></div>
-        <div class="flow-step"><div class="flow-n">2</div><p>Acerca el celular al llavero</p></div>
-        <div class="flow-step"><div class="flow-n">3</div><p>El portal se abre automáticamente</p></div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p><strong>Activa el NFC</strong> en tu celular: en Android suele estar en Ajustes → Conexiones → NFC. En iPhone (modelos recientes) el NFC ya está activo por defecto.</p></li>
-        <li><span class="dot"></span><p><strong>Acerca la parte trasera de tu celular</strong> al llavero, justo en el centro de la placa, y espera 1–2 segundos.</p></li>
-        <li><span class="dot"></span><p>El navegador se abrirá <strong>automáticamente</strong> mostrando el portal de documentación vehicular — desde ahí sigue con la <strong>Sección 2</strong> de este manual (ingreso con contraseña).</p></li>
-        <li><span class="dot"></span><p>Si no compatible o no se abre, también puedes acceder escribiendo el link del portal directamente en tu navegador.</p></li>
-      </ul>
-
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>La mayoría de celulares Android e iPhone (modelo 7 en adelante) son compatibles con NFC. No necesitas ninguna app adicional ni conexión a internet para que el chip sea leído — solo para cargar el portal.</span>
-      </div>
+    <div class="row" style="margin-top:1.4rem">
+      <div><div class="phone"><img src="img/manual/07-contrasena.webp" alt="Cambiar contraseña" loading="lazy"></div><p class="cap">Cambiar tu contraseña</p></div>
+      <div><div class="phone"><img src="img/manual/06-novedades.webp" alt="Novedades del sistema" loading="lazy"></div><p class="cap">Novedades del portal</p></div>
     </div>
+    <div class="tip warn"><span class="e">🤫</span><span>No compartas tu contraseña con nadie. Si cambias tu contraseña, tu llavero sigue funcionando igual.</span></div>
+  </section>
 
-    <hr>
+  <!-- 9 -->
+  <section id="preguntas">
+    <div class="sh"><div class="n">9</div><h2>❓ Preguntas frecuentes</h2></div>
+    <details><summary>🔑 Olvidé mi contraseña</summary><div class="ans">En la pantalla de acceso, toca <b>"Solicitar o recuperar mi PIN"</b>. Se abre WhatsApp con un mensaje listo; envíalo y te ayudamos.</div></details>
+    <details><summary>📱 Mi celular no abre el portal con el llavero</summary><div class="ans">1) Desbloquea el celular. 2) En Android, enciende el <b>NFC</b>. 3) Acerca la parte de atrás del celular (en iPhone, la parte de arriba) y espera 2 segundos sin moverlo. 4) Si tu celular tiene funda gruesa o metálica, quítala. Si aun así no funciona, usa el enlace que te enviamos por WhatsApp.</div></details>
+    <details><summary>⏰ Me sale "Tu sesión expiró"</summary><div class="ans">Por seguridad, después de unos días el portal te pide la contraseña otra vez. Escríbela, marca "No soy un robot" y toca Ingresar.</div></details>
+    <details><summary>🔴 Mi documento aparece vencido</summary><div class="ans">Renueva tu documento con la SAT. Cuando tengas el nuevo, envíanos la foto desde <b>Subir mis documentos</b> (paso 7) y actualizamos tu portal.</div></details>
+    <details><summary>📤 Envié un documento y todavía no aparece</summary><div class="ans">Lo revisamos antes de publicarlo. Normalmente aparece en poco tiempo. Si pasa más de un día, escríbenos por WhatsApp.</div></details>
+    <details><summary>🔒 ¿Es seguro?</summary><div class="ans">Sí. Solo se entra con tu contraseña y la casilla "No soy un robot", tus documentos están guardados en la nube de Google y nadie más puede ver tu información.</div></details>
+    <details><summary>🗝️ Perdí mi llavero</summary><div class="ans">Tus documentos siguen seguros porque se necesita tu contraseña. Avísanos por WhatsApp: podemos cambiar tu contraseña y hacerte un llavero nuevo.</div></details>
+    <details><summary>🎨 ¿Puedo cambiar los colores de mi portal?</summary><div class="ans">¡Sí! Mira las opciones en la <a href="colores.html">página de paletas</a> y elige la que más te guste con el botón de WhatsApp.</div></details>
+  </section>
 
-    <!-- ═══ SECCIÓN 1 ═══ -->
-    <div class="section" id="s1" data-keywords="contrasena pin acceso protegido recaptcha whatsapp comercial">
-      <div class="section-header">
-        <div class="sec-num">2</div>
-        <h3>Pantalla de acceso con contraseña</h3>
-      </div>
-      <p class="section-intro">Al abrir el portal (ya sea por el llavero NFC o por el link directo) verás la pantalla de acceso protegida. Debes ingresar tu contraseña personal (hasta 16 caracteres, letras, números y símbolos) y completar la verificación reCAPTCHA antes de acceder a tu expediente vehicular. En la parte inferior también encontrarás un acceso para solicitar información comercial.</p>
-
-      <div class="mock">
-        <div class="m-pin-screen">
-          <div class="m-pin-container">
-            <div class="m-pin-logo"><i class="bi bi-shield-lock-fill"></i></div>
-            <h4>Acceso Protegido</h4>
-            <p>Introduce tu contraseña para visualizar el expediente de documentación vehicular.</p>
-            <div class="m-pin-input" style="display:flex;align-items:center;justify-content:space-between;">
-              <span>••••••••</span>
-              <i class="bi bi-eye" style="font-size:13px;color:var(--text-muted)"></i>
-            </div>
-            <div class="m-captcha">
-              <div class="m-captcha-box"></div>
-              <span>No soy un robot</span>
-              <span style="margin-left:auto;font-size:10px;color:#bbb">reCAPTCHA</span>
-            </div>
-            <button class="m-btn-unlock">Ingresar</button>
-            <a class="m-btn-pin-support" style="margin-top:6px">
-              <i class="bi bi-whatsapp"></i> Solicitar o recuperar mi contraseña
-            </a>
-          </div>
-          <div class="m-pin-commercial-footer">
-            <p>¿Quieres información sobre nuestros productos o este portal?</p>
-            <a class="m-btn-commercial-cta">
-              <i class="bi bi-chat-left-text-fill"></i> Solicitar Información
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="flow">
-        <div class="flow-step"><div class="flow-n">1</div><p>Abre el portal</p></div>
-        <div class="flow-step"><div class="flow-n">2</div><p>Escribe tu contraseña</p></div>
-        <div class="flow-step"><div class="flow-n">3</div><p>Marca el reCAPTCHA</p></div>
-        <div class="flow-step"><div class="flow-n">4</div><p>Presiona <strong>Ingresar</strong></p></div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p><strong>Tu contraseña</strong> puede tener hasta 16 caracteres (letras, números y símbolos) y te la proporciona Tech® by RdeG. Puedes cambiarla tú mismo en cualquier momento — ver la <strong>Sección 4</strong> de este manual. Si la olvidaste, usa el botón verde <em>"Solicitar o recuperar mi contraseña"</em> para contactar al equipo por WhatsApp.</p></li>
-        <li><span class="dot"></span><p><strong>reCAPTCHA</strong> — haz clic en la casilla "No soy un robot". Si aparece un reto visual (imágenes), sigue las instrucciones y confírmalas.</p></li>
-        <li><span class="dot"></span><p>Si la contraseña es incorrecta aparecerá un mensaje de error en rojo debajo del botón <em>Ingresar</em>.</p></li>
-        <li><span class="dot"></span><p>El botón <strong>"Solicitar Información"</strong> al pie de la pantalla abre WhatsApp para consultas comerciales sobre el portal.</p></li>
-      </ul>
-      <div class="tip tip-warn">
-        <i class="bi bi-exclamation-triangle-fill"></i>
-        <span>No compartas tu contraseña con nadie. Es tu clave personal de acceso al expediente vehicular. Puedes tocar el ícono del ojo junto al campo para verificar que la escribiste bien antes de enviarla.</span>
-      </div>
+  <!-- 10 -->
+  <section id="precios">
+    <div class="sh"><div class="n">10</div><h2>💰 Precios</h2></div>
+    <!-- Mismos precios que inicio.html: si cambian, actualiza ambos. -->
+    <div class="prices">
+      <div class="price">1 llavero<b>Q99</b></div>
+      <div class="price">2 a 12 llaveros<b>Q75</b>cada uno</div>
+      <div class="price">13 o más<b>Q65</b>cada uno</div>
     </div>
+    <div class="tip"><span class="e">🧾</span><span><b>Mantenimiento del portal:</b> Q35 al año (incluye el portal y la ayuda si algo falla).<br><b>Cambios de datos</b> fuera del mantenimiento (agregar un vehículo, cambiar un documento o un dato): Q20 cada uno.</span></div>
+  </section>
 
-    <hr>
+  <section class="help no-print">
+    <h2>💬 ¿Necesitas ayuda?</h2>
+    <p class="intro" style="margin:.5rem 0 1rem">Escríbenos por WhatsApp y te ayudamos con gusto.</p>
+    <a class="btn wa" id="waHelp" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Escribir por WhatsApp</a>
+  </section>
+</main>
 
-    <!-- ═══ SECCIÓN — CAMBIAR CONTRASEÑA ═══ -->
-    <div class="section" id="s1b" data-keywords="cambiar contrasena actualizar clave autoservicio seguridad">
-      <div class="section-header">
-        <div class="sec-num">3</div>
-        <h3>Cambiar tu contraseña</h3>
-      </div>
-      <p class="section-intro">Ya dentro del portal puedes actualizar tu propia contraseña cuando quieras, sin depender de soporte. Abre el botón <strong><i class="bi bi-list"></i> Menú</strong> del encabezado superior y elige <em>Cambiar contraseña</em>.</p>
+<footer>TECH® by RdeG · Portal de Documentación Vehicular · Manual <span id="manualVersionFooter">v8.0.0</span></footer>
 
-      <div class="mock">
-        <div class="m-fixed-header">
-          <span style="color:rgba(255,255,255,.8);font-size:11px"><i class="bi bi-key-fill"></i> Cambiar mi contraseña</span>
-        </div>
-        <div class="m-content-body">
-          <div class="m-upload-card">
-            <label class="m-upload-label">Contraseña actual</label>
-            <div class="m-upload-select" style="color:var(--text-muted)">••••••••</div>
-            <label class="m-upload-label">Nueva contraseña</label>
-            <div class="m-upload-select" style="color:var(--text-muted)">Nueva contraseña (4-16 caracteres)</div>
-            <label class="m-upload-label">Confirmar nueva contraseña</label>
-            <div class="m-upload-select" style="color:var(--text-muted)">Repite la nueva contraseña</div>
-            <button class="m-btn-submit">
-              <i class="bi bi-check-circle-fill"></i> Actualizar contraseña
-            </button>
-          </div>
-        </div>
-      </div>
+<script>
+  // Tamaño de letra (se recuerda en este navegador).
+  var sizes = [16, 18, 19, 21, 23, 26];
+  function applySize(px) { document.documentElement.style.setProperty("--fs", px + "px"); }
+  function fontSize(step) {
+    var cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--fs"), 10) || 19;
+    var i = sizes.indexOf(cur); if (i === -1) i = 2;
+    var next = sizes[Math.max(0, Math.min(sizes.length - 1, i + step))];
+    applySize(next);
+    try { localStorage.setItem("manualFontSize", next); } catch (e) {}
+  }
+  try { var saved = parseInt(localStorage.getItem("manualFontSize"), 10); if (saved) applySize(saved); } catch (e) {}
 
-      <ul class="steps">
-        <li><span class="dot"></span><p>Ya adentro del portal, abre <strong><i class="bi bi-list"></i> Menú</strong> en el encabezado y elige <strong><i class="bi bi-key-fill"></i> Cambiar contraseña</strong>.</p></li>
-        <li><span class="dot"></span><p>Escribe tu <strong>contraseña actual</strong>, y luego la <strong>nueva</strong> (entre 4 y 16 caracteres, letras/números/símbolos) dos veces para confirmarla.</p></li>
-        <li><span class="dot"></span><p>Presiona <strong>Actualizar contraseña</strong>. La próxima vez que entres al portal, usa la nueva.</p></li>
-      </ul>
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>Cambiar tu contraseña no afecta tu llavero NFC — el llavero sigue abriendo el portal igual, solo que ahora vas a necesitar la contraseña nueva para entrar.</span>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN 2 ═══ -->
-    <div class="section" id="s2" data-keywords="carga inicial expediente datos vehiculos cargando">
-      <div class="section-header">
-        <div class="sec-num">4</div>
-        <h3>Carga inicial del expediente</h3>
-      </div>
-      <p class="section-intro">Después de verificar tu contraseña, el portal muestra una pantalla de carga mientras obtiene tu información (logo y datos de vehículos). Este proceso dura solo unos segundos.</p>
-
-      <div class="mock">
-        <div class="m-loader">
-          <div class="m-spinner"></div>
-          <p>Cargando tu expediente...</p>
-        </div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p>La pantalla de carga aparece automáticamente después del acceso correcto y desaparece sola cuando los datos están listos.</p></li>
-        <li><span class="dot"></span><p>Si la carga tarda más de 15 segundos, verifica tu conexión a internet y recarga la página.</p></li>
-      </ul>
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>No cierres ni recargues el portal mientras aparece este mensaje de carga, para evitar interrupciones en la sesión.</span>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN 3 ═══ -->
-    <div class="section" id="s3" data-keywords="barra navegacion filtro vehiculos placa cerrar sesion menu">
-      <div class="section-header">
-        <div class="sec-num">5</div>
-        <h3>Barra de navegación y filtro de vehículos</h3>
-      </div>
-      <p class="section-intro">Una vez cargado el expediente verás el encabezado fijo con el logo, el título de tu portal y el botón <strong>☰ Menú</strong>. Debajo está la barra con el selector de vehículos y el acceso para subir documentos.</p>
-
-      <div class="mock">
-        <div class="m-fixed-header">
-          <div class="m-header-left">
-            <div class="m-logo-box"><i class="bi bi-car-front-fill" style="color:#fff;font-size:13px"></i></div>
-            <span class="m-header-title">Documentos Vehiculares</span>
-          </div>
-          <span class="m-btn-menu"><i class="bi bi-list"></i> Menú <span class="m-dot-new"></span></span>
-        </div>
-        <div class="m-menu-list">
-          <div><i class="bi bi-book-fill"></i> Manual de usuario</div>
-          <div><i class="bi bi-bell-fill"></i> Novedades <span class="m-new">Nuevo</span></div>
-          <div><i class="bi bi-key-fill"></i> Cambiar contraseña</div>
-          <div class="m-danger"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</div>
-        </div>
-        <div class="m-sel-bar">
-          <div class="m-selector-container">
-            <select class="m-select">
-              <option>MOSTRAR TODOS LOS VEHÍCULOS</option>
-              <option>🚗 XXX-000 (Tu nombre)</option>
-            </select>
-            <i class="bi bi-chevron-down m-chevron"></i>
-          </div>
-          <button class="m-btn-upload">
-            <i class="bi bi-cloud-upload-fill"></i> Subir mis documentos
-          </button>
-        </div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p><strong>Encabezado fijo</strong>: muestra el logo y el nombre de tu portal. Siempre visible al desplazarte.</p></li>
-        <li><span class="dot"></span><p><strong>Botón <i class="bi bi-list"></i> Menú</strong>: reúne el <em>Manual de usuario</em>, las <em>Novedades</em>, <em>Cambiar contraseña</em> y <em>Cerrar sesión</em>. Un punto rojo indica que hay una novedad sin ver.</p></li>
-        <li><span class="dot"></span><p><strong>Selector de vehículos</strong>: filtra para ver solo los documentos de una placa. Cada placa lleva un ícono según el tipo de vehículo (🚗 particular, 🏍️ moto, 🚚 comercial…). <em>"Mostrar todos los vehículos"</em> los muestra todos.</p></li>
-        <li><span class="dot"></span><p><strong>Botón <i class="bi bi-cloud-upload-fill"></i> Subir mis documentos</strong>: abre el panel para enviarnos un documento nuevo (ver sección 8).</p></li>
-      </ul>
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>Para salir del portal usa <strong>Menú → Cerrar sesión</strong>. Si no cierras sesión, tu acceso se mantiene en ese navegador hasta por 3 días.</span>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN — NOVEDADES DEL SISTEMA ═══ -->
-    <div class="section" id="s3b" data-keywords="novedades sistema campana actualizaciones historial">
-      <div class="section-header">
-        <div class="sec-num">6</div>
-        <h3>Novedades del sistema</h3>
-      </div>
-      <p class="section-intro">La opción <strong>Novedades</strong> del <strong>☰ Menú</strong> abre el historial de actualizaciones del portal — así te enteras de cada mejora sin que nadie tenga que avisarte por fuera.</p>
-
-      <div class="mock">
-        <div class="m-fixed-header">
-          <span style="color:rgba(255,255,255,.8);font-size:11px"><i class="bi bi-list"></i> Menú → <i class="bi bi-bell-fill"></i> Novedades del sistema</span>
-        </div>
-        <div class="m-content-body">
-          <div class="m-upload-card">
-            <div style="text-align:left;font-size:11px;color:var(--text-sec);line-height:1.6;">
-              <div style="font-weight:800;color:var(--text);margin-bottom:2px;"><i class="bi bi-stars" style="color:var(--brand)"></i> Última actualización del portal</div>
-              <div>Aquí se listan, de la más reciente a la más antigua, todas las mejoras publicadas.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p>Un punto rojo sobre el botón <strong><i class="bi bi-list"></i> Menú</strong> indica que hay una novedad que aún no has visto; dentro del menú, la opción <em>Novedades</em> aparece marcada como <strong>Nuevo</strong>.</p></li>
-        <li><span class="dot"></span><p>Toca <em>Novedades</em> para ver el historial completo, con fecha y una breve descripción de cada cambio.</p></li>
-        <li><span class="dot"></span><p>Al abrir el panel, el punto rojo desaparece — vuelve a aparecer solo cuando se publique algo nuevo.</p></li>
-      </ul>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN 4 ═══ -->
-    <div class="section" id="s4" data-keywords="tarjetas documentos vehiculo tarjeta circulacion calcomania vigente vencida por vencer miniatura vencimiento prorroga sat qr verificar descargar pdf">
-      <div class="section-header">
-        <div class="sec-num">7</div>
-        <h3>Documentos, vencimientos y verificación SAT</h3>
-      </div>
-      <p class="section-intro">Cada vehículo aparece en una tarjeta con su ícono, tipo de placa y número de placa. Debajo están sus documentos, cada uno con su <strong>miniatura</strong>, su <strong>fecha de vencimiento</strong> y tres botones.</p>
-
-      <div class="mock">
-        <div class="m-fixed-header">
-          <span style="color:rgba(255,255,255,.8);font-size:11px">Así se ve un vehículo en tu portal</span>
-        </div>
-        <div class="m-content-body">
-          <div class="m-alert"><i class="bi bi-bell-fill" style="color:var(--red)"></i> <b>Tienes documentos que requieren atención:</b> 1 vencido · YYY-000 (tu otro vehículo) · Tarjeta de Circulación: Venció el 31 de julio de 2026</div>
-          <div class="m-veh">
-            <div class="m-veh-head">
-              <div class="m-veh-icon"><i class="bi bi-car-front-fill"></i></div>
-              <div><div class="m-veh-id">ID: CPV-0000</div><span class="m-veh-type">Particular</span></div>
-              <div class="m-plate">XXX-000</div>
-            </div>
-            <div class="m-doc">
-              <div class="m-doc-top"><div class="m-thumb"></div>
-                <div><div class="m-doc-title">Tarjeta de Circulación</div><span class="m-chip ok"><i class="bi bi-calendar-check-fill"></i> Vigente hasta el 31 de julio de 2027</span></div></div>
-              <div class="m-actions">
-                <span class="m-act pri"><i class="bi bi-eye-fill"></i>Ver</span>
-                <span class="m-act"><i class="bi bi-download"></i>Descargar PDF</span>
-                <span class="m-act sat"><i class="bi bi-shield-check"></i>Verificar en SAT</span>
-              </div>
-            </div>
-            <div class="m-doc">
-              <div class="m-doc-top"><div class="m-thumb"></div>
-                <div><div class="m-doc-title">Calcomanía</div><span class="m-chip ok"><i class="bi bi-calendar-check-fill"></i> Vigente hasta el 31 de diciembre de 2026 · Prórroga Decreto 19-2026</span></div></div>
-              <div class="m-actions">
-                <span class="m-act pri"><i class="bi bi-eye-fill"></i>Ver</span>
-                <span class="m-act"><i class="bi bi-download"></i>Descargar PDF</span>
-                <span class="m-act sat"><i class="bi bi-shield-check"></i>Verificar en SAT</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="legend">
-        <div class="legend-item"><span class="badge badge-ok">Vigente hasta el…</span> El documento está al día</div>
-        <div class="legend-item"><span class="badge badge-warn">Vence en N días</span> Vence en 30 días o menos: renuévalo</div>
-        <div class="legend-item"><span class="badge badge-off">Venció el…</span> El documento ya venció</div>
-      </div>
-      <ul class="steps">
-        <li><span class="dot"></span><p>Toca la <strong>miniatura</strong> o el botón <strong><i class="bi bi-eye-fill"></i> Ver</strong> para abrir el documento en pantalla completa (sección 9).</p></li>
-        <li><span class="dot"></span><p><strong><i class="bi bi-download"></i> Descargar PDF</strong> abre el PDF oficial del documento para guardarlo o imprimirlo.</p></li>
-        <li><span class="dot"></span><p><strong><i class="bi bi-shield-check"></i> Verificar en SAT</strong> abre la página oficial de verificación de la SAT para ese documento, la misma a la que lleva su código QR.</p></li>
-        <li><span class="dot"></span><p>Si un botón aparece <strong>gris</strong>, ese documento todavía no tiene ese archivo o enlace disponible.</p></li>
-        <li><span class="dot"></span><p>Cuando algo está vencido o por vencer, aparece un <strong>aviso arriba de tus vehículos</strong> con la lista.</p></li>
-      </ul>
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span><strong>Prórroga 2026:</strong> por el Decreto 19-2026, las calcomanías que vencían el 31 de julio de 2026 son válidas hasta el <strong>31 de diciembre de 2026</strong>. El portal ya lo muestra así. La tarjeta de circulación conserva la fecha impresa.</span>
-      </div>
-      <div class="tip tip-ok">
-        <i class="bi bi-check-circle-fill"></i>
-        <span>¿Ya pagaste y renovaste? Envíanos la nueva tarjeta o calcomanía desde <strong>Subir mis documentos</strong> y actualizaremos tu portal y su fecha de vencimiento.</span>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN 5 ═══ -->
-    <div class="section" id="s5" data-keywords="subir documentos foto pdf enviar archivo panel revision aprobar">
-      <div class="section-header">
-        <div class="sec-num">8</div>
-        <h3>Subir documentos</h3>
-      </div>
-      <p class="section-intro">Desde el panel de subida puedes enviarnos una foto o PDF de tu Tarjeta de Circulación o Calcomanía. Tu documento queda guardado de forma privada y <strong>pendiente de revisión</strong>; cuando el equipo lo aprueba, aparece en tu portal con su miniatura, su fecha de vencimiento y su enlace de verificación SAT.</p>
-
-      <div class="mock">
-        <div class="m-fixed-header">
-          <span style="color:rgba(255,255,255,.8);font-size:11px"><i class="bi bi-cloud-upload-fill"></i> Panel de subida de documentos</span>
-        </div>
-        <div class="m-content-body">
-          <div class="m-upload-card">
-            <div class="m-upload-header">
-              <h4><i class="bi bi-cloud-upload-fill"></i> Subir documento</h4>
-              <button class="m-btn-close"><i class="bi bi-x-lg"></i></button>
-            </div>
-            <p class="m-upload-hint">Sube una foto o PDF de tu documento. Lo revisaremos y lo publicaremos en tu portal a la brevedad.</p>
-
-            <label class="m-upload-label">Vehículo / Placa</label>
-            <select class="m-upload-select">
-              <option>Selecciona tu vehículo</option>
-              <option>XXX-000 · Tu vehículo</option>
-            </select>
-
-            <label class="m-upload-label">Tipo de documento</label>
-            <select class="m-upload-select">
-              <option>Tarjeta de Circulación</option>
-              <option>Calcomanía</option>
-            </select>
-
-            <label class="m-upload-label">Archivo (foto o PDF)</label>
-            <div class="m-file-input">
-              <i class="bi bi-file-earmark-arrow-up"></i>
-              Toca para seleccionar una imagen o PDF
-            </div>
-
-            <button class="m-btn-submit">
-              <i class="bi bi-send-fill"></i> Enviar documento
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p>Presiona el botón <strong><i class="bi bi-cloud-upload-fill"></i> Subir mis documentos</strong> en la barra para abrir este panel.</p></li>
-        <li><span class="dot"></span><p>Selecciona el <strong>vehículo / placa</strong> al que pertenece el documento.</p></li>
-        <li><span class="dot"></span><p>Elige el <strong>tipo de documento</strong>: Tarjeta de Circulación o Calcomanía.</p></li>
-        <li><span class="dot"></span><p>Toca el área de archivo y selecciona una <strong>foto o PDF</strong> desde tu dispositivo.</p></li>
-        <li><span class="dot"></span><p>Presiona <strong><i class="bi bi-send-fill"></i> Enviar documento</strong> y espera el mensaje <em>"Documento recibido. Lo revisaremos pronto."</em></p></li>
-        <li><span class="dot"></span><p>Cuando lo aprobemos, el documento nuevo <strong>reemplaza al anterior</strong> en tu portal. Si no es legible, te contactaremos para pedirte otra foto.</p></li>
-        <li><span class="dot"></span><p>Para cerrar el panel sin enviar nada, toca el ícono <strong><i class="bi bi-x-lg"></i></strong> en la esquina superior derecha del panel.</p></li>
-      </ul>
-      <div class="tip tip-ok">
-        <i class="bi bi-check-circle-fill"></i>
-        <span>Formatos aceptados: fotos (JPG, PNG, WEBP, HEIC) y PDF, de hasta 10 MB. Asegúrate de que la imagen sea legible, esté bien iluminada y que el <strong>código QR</strong> se vea completo y nítido: con él se genera el enlace de verificación SAT.</span>
-      </div>
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>Solo puedes subir documentos de las placas registradas en tu cuenta y con tu sesión iniciada. Si te aparece "Tu sesión expiró", vuelve a ingresar con tu contraseña e intenta de nuevo.</span>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN 6 ═══ -->
-    <div class="section" id="s6" data-keywords="ver documentos zoom descarga voltear rotar pantalla completa">
-      <div class="section-header">
-        <div class="sec-num">9</div>
-        <h3>Ver documentos: zoom y descarga</h3>
-      </div>
-      <p class="section-intro">Al tocar la imagen de cualquier documento, se abre un visor de pantalla completa. Desde aquí puedes ampliar la imagen para leerla mejor, girarla si aparece de lado, y descargarla a tu dispositivo.</p>
-
-      <div class="mock">
-        <div class="m-modal-bg">
-          <button class="m-close-v"><i class="bi bi-x-lg"></i></button>
-          <div class="m-modal-img">
-            <i class="bi bi-file-earmark-text" style="font-size:44px"></i>
-          </div>
-          <div style="display:flex;gap:8px;">
-            <button class="m-rotate-btn">
-              <i class="bi bi-arrow-clockwise"></i> Voltear
-            </button>
-            <button class="m-rotate-btn">
-              <i class="bi bi-download"></i> Descargar
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p>Toca <strong>cualquier área oscura fuera de la imagen</strong> o el ícono <strong><i class="bi bi-x-lg"></i></strong> para cerrar el visor.</p></li>
-        <li><span class="dot"></span><p><strong>Zoom:</strong> en el celular, pellizca con dos dedos o toca dos veces seguidas sobre la imagen. En computadora, usa la rueda del mouse. Cuando esté ampliada, arrastra para moverte por la imagen.</p></li>
-        <li><span class="dot"></span><p>Usa el botón <strong><i class="bi bi-arrow-clockwise"></i> Voltear</strong> si el documento aparece girado o de lado.</p></li>
-        <li><span class="dot"></span><p>Usa el botón <strong><i class="bi bi-download"></i> Descargar</strong> para guardar la imagen del documento directo en tu celular o computadora.</p></li>
-      </ul>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN — PRECIOS Y MANTENIMIENTO ═══ -->
-    <div class="section" id="s6b" data-keywords="precios mantenimiento llavero q99 q75 q65 anual actualizacion datos">
-      <div class="section-header">
-        <div class="sec-num">10</div>
-        <h3>Precios y mantenimiento</h3>
-      </div>
-      <p class="section-intro">Costos del llavero NFC físico y del mantenimiento del portal digital. Los montos pueden actualizarse — consulta siempre esta sección para la versión vigente.</p>
-
-      <div class="mock" style="padding:1.25rem;">
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1rem;">
-          <div style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.9rem .5rem;">
-            <div style="font-size:10px;color:var(--text-muted);font-weight:800;text-transform:uppercase;margin-bottom:4px;">1 unidad</div>
-            <div style="font-size:19px;font-weight:800;color:var(--brand);" data-precio="PRECIO_LLAVERO_1">Q99</div>
-          </div>
-          <div style="text-align:center;background:var(--brand-light);border:1px solid #c0d3f0;border-radius:9px;padding:.9rem .5rem;">
-            <div style="font-size:10px;color:var(--brand);font-weight:800;text-transform:uppercase;margin-bottom:4px;">2 a 12 unidades</div>
-            <div style="font-size:19px;font-weight:800;color:var(--brand);" data-precio="PRECIO_LLAVERO_2_12">Q75</div>
-            <div style="font-size:9px;color:var(--text-muted);">c/u</div>
-          </div>
-          <div style="text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.9rem .5rem;">
-            <div style="font-size:10px;color:var(--text-muted);font-weight:800;text-transform:uppercase;margin-bottom:4px;">13 o más</div>
-            <div style="font-size:19px;font-weight:800;color:var(--brand);" data-precio="PRECIO_LLAVERO_13_MAS">Q65</div>
-            <div style="font-size:9px;color:var(--text-muted);">c/u</div>
-          </div>
-        </div>
-        <ul class="steps" style="margin-bottom:0;">
-          <li><span class="dot"></span><p><strong>Mantenimiento anual del portal:</strong> <strong data-precio="MANTENIMIENTO_ANUAL">Q35</strong>/año — incluye alojamiento del portal y soporte ante fallas.</p></li>
-          <li><span class="dot"></span><p><strong>Actualización de datos</strong> (agregar/cambiar un vehículo, documento o dato de contacto) fuera del mantenimiento: <strong data-precio="COSTO_ACTUALIZACION_DATOS">Q20</strong> por actualización.</p></li>
-        </ul>
-      </div>
-
-      <div class="tip tip-info">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>El precio por unidad del llavero baja mientras más pidas de una vez — ideal si vas a entregarle uno a cada vendedor o cliente frecuente.</span>
-      </div>
-    </div>
-
-    <hr>
-
-    <!-- ═══ SECCIÓN 7 ═══ -->
-    <div class="section" id="s7" data-keywords="pie de pagina soporte whatsapp avisos legales seguridad terminos servicio">
-      <div class="section-header">
-        <div class="sec-num">11</div>
-        <h3>Pie de página, soporte y avisos legales</h3>
-      </div>
-      <p class="section-intro">Al final de la página encontrarás el nombre de la empresa y la versión del portal, el acceso directo a soporte por WhatsApp, y tres avisos legales importantes.</p>
-
-      <div class="mock">
-        <div class="m-footer">
-          <div>
-            <div class="m-footer-ver" id="manualVersionMock">v8.0.0</div>
-            <div class="m-footer-brand">Tech® by RdeG</div>
-          </div>
-          <a class="m-wa-link">
-            <i class="bi bi-whatsapp"></i> Soporte
-          </a>
-        </div>
-        <div class="m-legal">
-          <div class="m-legal-row">
-            <i class="bi bi-shield-lock-fill m-legal-icon icon-security"></i>
-            <div class="m-legal-text">
-              <strong>Infraestructura Segura</strong>
-              Esta información es resguardada en una nube segura que previene accesos no autorizados.
-            </div>
-          </div>
-          <div class="m-legal-row">
-            <i class="bi bi-exclamation-triangle-fill m-legal-icon icon-warning"></i>
-            <div class="m-legal-text">
-              <strong>Aviso Legal</strong>
-              El uso de estos documentos es responsabilidad exclusiva del cliente.
-            </div>
-          </div>
-          <div class="m-legal-row">
-            <i class="bi bi-info-circle-fill m-legal-icon icon-info"></i>
-            <div class="m-legal-text">
-              <strong>Términos de Servicio</strong>
-              La empresa no se responsabiliza por el uso indebido de la información proporcionada.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <ul class="steps">
-        <li><span class="dot"></span><p>El botón <strong><i class="bi bi-whatsapp"></i> Soporte</strong> abre un chat de WhatsApp directo con el equipo de Tech® by RdeG.</p></li>
-        <li><span class="dot"></span><p>La <strong>versión del portal</strong> aparece en la esquina izquierda — compártela si necesitas reportar algún problema.</p></li>
-        <li><span class="dot"></span><p>Los tres avisos legales — <strong>Infraestructura Segura</strong>, <strong>Aviso Legal</strong> y <strong>Términos de Servicio</strong> — aplican a todo uso del portal.</p></li>
-      </ul>
-      <div class="tip tip-info">
-        <i class="bi bi-shield-lock-fill"></i>
-        <span>Tus documentos están almacenados en una plataforma segura. Si detectas algún acceso sospechoso, comunícate de inmediato con soporte.</span>
-      </div>
-    </div>
-
-    <!-- PIE DEL MANUAL -->
-    <div style="text-align:center;padding:2rem 0 .5rem;color:var(--text-muted);font-size:12px;border-top:1px solid var(--border);">
-      Tech® by RdeG &nbsp;·&nbsp; Portal de Documentación Vehicular &nbsp;·&nbsp; Manual de Usuario <span id="manualVersionFooter">v8.0.0</span>
-    </div>
-
-  </div><!-- /page -->
-
-  <!-- Toast notification element -->
-  <div id="toast" class="toast-msg"><i class="bi bi-check-circle-fill" style="color:#25D366;font-size:16px;"></i> <span id="toastText">Acción realizada</span></div>
-
-  <script>
-    // ==========================================================
-    // VARIABLES DEL MANUAL — edita solo aquí para actualizar
-    // precios, mantenimiento o la versión mostrada en el manual.
-    // No hace falta tocar el resto del archivo.
-    // ==========================================================
-    const CONFIG_MANUAL = {
-      VERSION: "v8.0.0",
-
-      // Precios del llavero NFC por volumen (Q). Ajusta los 3 tramos aquí.
-      PRECIO_LLAVERO_1: 99,        // 1 unidad
-      PRECIO_LLAVERO_2_12: 75,     // de 2 a 12 unidades (c/u)
-      PRECIO_LLAVERO_13_MAS: 65,   // 13 unidades o más (c/u)
-
-      // Mantenimiento anual del portal (Q/año)
-      MANTENIMIENTO_ANUAL: 35,
-
-      // Costo por actualización de datos fuera del mantenimiento (Q/actualización)
-      COSTO_ACTUALIZACION_DATOS: 20,
-    };
-
-    document.querySelectorAll('[data-precio]').forEach(el => {
-      const valor = CONFIG_MANUAL[el.dataset.precio];
-      if (valor !== undefined) el.textContent = `Q${valor}`;
-    });
-    const verEl = document.getElementById('manualVersion');
-    if (verEl) verEl.textContent = CONFIG_MANUAL.VERSION;
-    const verFootEl = document.getElementById('manualVersionFooter');
-    if (verFootEl) verFootEl.textContent = CONFIG_MANUAL.VERSION;
-    const verMockEl = document.getElementById('manualVersionMock');
-    if (verMockEl) verMockEl.textContent = CONFIG_MANUAL.VERSION;
-
-    // ==========================================================
-    // INTERACTIVIDAD Y BUSCADOR EN TIEMPO REAL (Modernización UI)
-    // ==========================================================
-    const searchInput = document.getElementById('searchInput');
-    const sections = document.querySelectorAll('.section');
-
-    if (searchInput) {
-      searchInput.addEventListener('input', function(e) {
-        const term = e.target.value.toLowerCase().trim();
-        sections.forEach(sec => {
-          const keywords = sec.getAttribute('data-keywords') || '';
-          const text = sec.textContent.toLowerCase();
-          if (term === '' || keywords.includes(term) || text.includes(term)) {
-            sec.classList.remove('hidden-search');
-          } else {
-            sec.classList.add('hidden-search');
-          }
-        });
-      });
-    }
-
-    // Toast feedback helper
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      if (toast && toastText) {
-        toastText.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2500);
-      }
-    }
-
-    // Add click feedback to TOC items or mock buttons for interactivity
-    document.querySelectorAll('.toc-item').forEach(item => {
-      item.addEventListener('click', () => {
-        showToast('Navegando a sección...');
-      });
-    });
-
-    // ==========================================================
-    // SEGURIDAD — igual que el resto del portal: bloquea clic
-    // derecho y atajos de inspección/guardado de página.
-    // ==========================================================
-    window.addEventListener('contextmenu', function (e) {
-      e.preventDefault();
-      return false;
-    }, false);
-
-    window.addEventListener('keydown', function (e) {
-      if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
-      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.keyCode === 73)) { e.preventDefault(); return false; }
-      if (e.ctrlKey && e.shiftKey && (e.key === 'J' || e.keyCode === 74)) { e.preventDefault(); return false; }
-      if (e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.keyCode === 85)) { e.preventDefault(); return false; }
-      if (e.ctrlKey && (e.key === 's' || e.key === 'S' || e.keyCode === 83)) { e.preventDefault(); return false; }
-    }, false);
-  </script>
+  // WhatsApp (mismo número que el portal).
+  document.getElementById("waHelp").href = "https://wa.me/50241084481?text=" + encodeURIComponent("Hola TECH®, necesito ayuda con mi portal de documentos vehiculares.");
+</script>
 </body>
 </html>
